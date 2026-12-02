@@ -1,0 +1,16 @@
+require('dotenv').config();
+const express = require('express'); const cors = require('cors'); const helmet = require('helmet');
+const rateLimit = require('express-rate-limit'); const connectDB = require('./config/db');
+const app = express();
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || 'http://localhost:5500' }));
+app.use(express.json({ limit: '100kb' }));
+app.use('/api/auth', rateLimit({ windowMs: 15*60*1000, limit: 40, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'Minna no Nihongo Study API', timestamp: new Date().toISOString() }));
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/content', require('./routes/contentRoutes'));
+app.use('/api/progress', require('./routes/progressRoutes'));
+app.use((req, res) => res.status(404).json({ message: `Route not found: ${req.method} ${req.path}` }));
+app.use((err, _req, res, _next) => { console.error(err); res.status(err.status || 500).json({ message: err.name === 'ValidationError' ? err.message : 'Server error. Check backend logs.' }); });
+const port = Number(process.env.PORT) || 5000;
+connectDB().then(() => app.listen(port, () => console.log(`Study API listening on http://localhost:${port}`))).catch(err => { console.error(err.message); process.exit(1); });

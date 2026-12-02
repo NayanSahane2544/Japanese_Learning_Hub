@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minna no Nihongo (Lessons 1–50) — Complete JLPT N5 & N4 Master Study Hub</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #1e3a8a;
+      --accent-hover: #172554;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-hover: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+    }
+
+    body.mode-n4 {
+      --accent: var(--teal);
+      --accent-hover: var(--teal-hover);
+      --accent-soft: var(--teal-soft);
+      --accent-border: var(--teal-border);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .jp { font-family: var(--font-jp); }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 10px 16px 0 16px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; margin: 0; color: var(--text); line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin: 2px 0 0 0; }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .level-switch {
+      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 2px;
+    }
+    .level-btn {
+      border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.18s;
+    }
+    .level-btn.active-n5 { background: #1e3a8a; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+    .level-btn.active-n4 { background: #0f766e; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+      border-top: 1px solid #f1f5f9; padding-top: 4px;
+    }
+    .main-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: none; background: transparent; padding: 9px 13px; font-size: 13px; font-weight: 600;
+      color: var(--muted); cursor: pointer; white-space: nowrap; border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Layout & Cards */
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 48px 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; color: var(--text); }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0 0; }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+      color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-red:hover { background: #b91c1c; }
+    .btn-outline-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .btn-outline-red:hover { background: #fee2e2; }
+    .btn-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 10px 12px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .toolbar select, .toolbar input[type="text"] {
+      padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 13px; font-family: inherit;
+    }
+    .toolbar input[type="text"] { flex: 1 1 200px; min-width: 160px; }
+    .toolbar select:focus, .toolbar input:focus { outline: 2px solid var(--accent-border); border-color: var(--accent); background: #fff; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .counter-pill {
+      margin-left: auto; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+
+    /* Sub-tabs & Segmented Controls */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .sub-tab-btn {
+      padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
+      color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .sub-tab-btn:hover { color: var(--text); background: var(--surface-alt); }
+    .sub-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .mode-switch { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 2px; }
+    .mode-btn {
+      border: none; background: transparent; padding: 6px 13px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: #475569; cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    .seg-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .seg-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-alt); }
+    .seg-btn { border: none; background: transparent; padding: 5px 9px; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+
+    /* Tables */
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    table.data-table th { background: var(--accent); color: #fff; text-align: left; padding: 9px 11px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+    table.data-table td { padding: 8px 11px; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    table.data-table tbody tr:nth-child(even) { background: #fafbfd; }
+    table.data-table tbody tr:hover { background: var(--accent-soft); }
+
+    .unit-header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--accent); color: #fff; padding: 9px 14px; font-weight: 700; font-size: 13.5px;
+      border-radius: 10px 10px 0 0;
+    }
+    .irreg-badge {
+      display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 4px;
+      background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border);
+      font-size: 10px; font-weight: 700; vertical-align: middle;
+    }
+
+    /* Self-Test Blur */
+    .blur-cell { filter: blur(6px); user-select: none; transition: filter 0.18s; }
+    .blur-cell.revealed { filter: none; }
+
+    /* Kanji Studio */
+    .selector-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .selector-left { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; }
+    .selector-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+    .selector-left select { flex: 1; max-width: 420px; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 13.5px; font-weight: 600; }
+
+    .info-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .kanji-tile {
+      width: 72px; height: 72px; border-radius: 14px; border: 2px solid var(--border); background: #faf9f5;
+      display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 700; flex-shrink: 0;
+    }
+    .info-meta { flex: 1; min-width: 220px; }
+    .info-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .info-meaning { font-size: 19px; font-weight: 800; margin: 2px 0 4px 0; }
+    .info-readings { font-size: 13px; color: var(--text); }
+    .on-read { color: var(--accent); font-weight: 700; }
+    .vocab-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .vocab-pill { background: #f1f5f9; color: #334155; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+
+    .workspace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .grid-box {
+      position: relative; width: 260px; height: 260px; margin: 0 auto 14px auto;
+      border: 2px solid #cbd5e1; border-radius: 14px; background: #fff; overflow: hidden;
+    }
+    .grid-box svg, .grid-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .crosshair-svg { pointer-events: none; z-index: 0; }
+    .crosshair-svg line { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 4; }
+    .pad-canvas { touch-action: none; cursor: crosshair; z-index: 2; }
+    .pad-ghost { pointer-events: none; z-index: 1; }
+    .anim-svg { z-index: 1; }
+
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 12px; }
+    .card-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .chk-group { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: var(--text); }
+    .chk-label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .brush-group { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .brush-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+    .brush-btn span { background: #1e293b; border-radius: 50%; display: block; }
+    .brush-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .breakdown-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
+    .step-box {
+      display: flex; flex-direction: column; align-items: center; padding: 5px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface-alt); cursor: pointer; transition: all 0.15s;
+    }
+    .step-box:hover { border-color: var(--accent); }
+    .step-box.active { border: 2px solid var(--red); background: var(--red-soft); }
+    .step-label { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .step-svg-wrap { width: 100%; aspect-ratio: 1; background: #fff; border-radius: 6px; border: 1px solid #e2e8f0; overflow: hidden; }
+    .step-svg-wrap svg { width: 100%; height: 100%; display: block; }
+
+    /* Browse Kanji Grid */
+    .unit-group { margin-bottom: 16px; }
+    .browse-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;
+      padding: 12px; background: var(--surface); border: 1px solid var(--border); border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+    .browse-card {
+      display: flex; align-items: center; gap: 11px; padding: 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt); cursor: pointer; transition: all 0.15s;
+    }
+    .browse-card:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .browse-char {
+      width: 48px; height: 48px; border-radius: 10px; background: #fff; border: 1.5px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; flex-shrink: 0;
+    }
+    .browse-meta { min-width: 0; }
+    .browse-meaning { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browse-read { font-size: 11.5px; color: var(--accent); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browse-strokes { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Kana Charts & Quiz */
+    .kana-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .kana-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .kana-cell {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 6px; text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .kana-cell:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .kana-char { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .kana-romaji { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+    .kana-empty { background: transparent; border: 1px dashed #e2e8f0; border-radius: 10px; }
+
+    .quiz-box { max-width: 520px; margin: 0 auto; text-align: center; }
+    .quiz-prompt { font-size: 76px; font-weight: 700; line-height: 1.1; margin: 16px 0; color: var(--text); }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .quiz-opt {
+      padding: 14px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff;
+      font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Flashcards */
+    .flashcard-wrap { max-width: 540px; margin: 10px auto; text-align: center; }
+    .flashcard {
+      min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 20px; border-radius: 16px; border: 2px solid var(--accent-border); background: #fff;
+      box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s;
+    }
+    .flashcard:active { transform: scale(0.99); }
+    .fc-front { font-size: 36px; font-weight: 800; color: var(--text); }
+    .fc-back-read { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .fc-back-mean { font-size: 22px; font-weight: 800; color: var(--text); }
+
+    /* Particles & Traps */
+    .traps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .trap-card { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 12px; font-size: 12.5px; }
+    .trap-title { font-weight: 800; color: #92400e; margin-bottom: 4px; font-size: 13.5px; }
+
+    .particles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .particle-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+    .particle-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .particle-char { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .particle-rule { font-size: 12.5px; color: #334155; margin-bottom: 8px; }
+    .particle-ex { background: var(--surface-alt); border-left: 3px solid var(--accent); padding: 7px 10px; border-radius: 0 8px 8px 0; font-size: 12px; }
+
+    /* Counters */
+    .counter-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .counter-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--accent); color: #fff; padding: 10px 14px; }
+    .counter-sub { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+    .counter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; padding: 12px; }
+    .counter-cell { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px; padding: 8px; text-align: center; }
+    .counter-cell.irreg { background: var(--red-soft); border-color: var(--red-border); }
+    .counter-num { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .counter-cell.irreg .counter-num { color: var(--red); }
+    .counter-jp { font-size: 17px; font-weight: 800; margin: 3px 0 2px 0; }
+    .counter-read { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .counter-cell.irreg .counter-read { color: var(--red); }
+
+    /* Grammar Accordion */
+    .acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; box-shadow: var(--shadow); }
+    .acc-head {
+      width: 100%; border: none; background: var(--surface); padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .acc-head:hover { background: var(--surface-alt); }
+    .acc-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .acc-chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 0 16px 14px 16px; border-top: 1px solid #f1f5f9; }
+    .acc-item.open .acc-body { display: block; }
+    .g-point { margin-top: 10px; padding: 10px 12px; background: var(--surface-alt); border-radius: 9px; border-left: 3.5px solid var(--accent); }
+    .g-formula { font-weight: 800; font-size: 13.5px; color: var(--accent); margin-bottom: 3px; }
+    .g-note { font-size: 12.5px; color: #334155; margin-bottom: 5px; }
+    .g-ex { font-size: 12.5px; color: var(--text); }
+
+    .pattern-banner {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px;
+    }
+    .empty-state { padding: 36px 16px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+
+    @media print {
+      .site-header, .toolbar, .sub-tabs, .mode-bar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .card, .table-card, .acc-item, .counter-card { box-shadow: none; break-inside: avoid; }
+      .acc-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div id="brand-logo" class="brand-logo jp">漢</div>
+          <div>
+            <h1 class="brand-title">Minna no Nihongo Master Study Hub</h1>
+            <p id="brand-sub" class="brand-sub">JLPT N5 (Lessons 1–25): Kana · 220 Kanji · Vocabulary · Jukugo · Verbs/Adj/Adv · Particles · Counters · Grammar</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="level-switch" role="group" aria-label="JLPT Level Switcher">
+            <button id="btn-level-n5" type="button" class="level-btn active-n5">JLPT N5 (L1–25)</button>
+            <button id="btn-level-n4" type="button" class="level-btn">JLPT N4 (L26–50)</button>
+          </div>
+          <button id="btn-print" type="button" class="btn btn-primary no-print">🖨 Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- N5 Navigation (8 Tabs) -->
+      <nav id="nav-n5" class="main-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="kana">あア Hiragana &amp; Katakana</button>
+        <button type="button" class="tab-btn" data-tab="n5-kanji">漢字 220 Kanji (U1–20)</button>
+        <button type="button" class="tab-btn" data-tab="n5-vocab">語彙 Vocabulary (L1–25)</button>
+        <button type="button" class="tab-btn" data-tab="n5-jukugo">熟語 Compound Kanji</button>
+        <button type="button" class="tab-btn" data-tab="n5-words">動詞・形容詞 Verbs, Adj &amp; Adv</button>
+        <button type="button" class="tab-btn" data-tab="n5-particles">助詞 Particles (L1–25)</button>
+        <button type="button" class="tab-btn" data-tab="n5-counters">助数詞 Counters (L1–25)</button>
+        <button type="button" class="tab-btn" data-tab="n5-grammar">文法 Grammar (L1–25)</button>
+      </nav>
+
+      <!-- N4 Navigation (7 Tabs) -->
+      <nav id="nav-n4" class="main-tabs" role="tablist" style="display:none;">
+        <button type="button" class="tab-btn" data-tab="n4-kanji">漢字 N4 Kanji (100 Studio)</button>
+        <button type="button" class="tab-btn" data-tab="n4-vocab">語彙 N4 Vocabulary (L26–50)</button>
+        <button type="button" class="tab-btn" data-tab="n4-jukugo">熟語 N4 Compound Kanji</button>
+        <button type="button" class="tab-btn" data-tab="n4-words">動詞・形容詞 N4 Verbs, Adj &amp; Keigo</button>
+        <button type="button" class="tab-btn" data-tab="n4-particles">助詞 N4 Particles (L26–50)</button>
+        <button type="button" class="tab-btn" data-tab="n4-counters">助数詞 N4 Counters (L26–50)</button>
+        <button type="button" class="tab-btn" data-tab="n4-grammar">文法 N4 Grammar (L26–50)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- N5 Panels -->
+    <section id="panel-kana" class="tab-panel active"></section>
+    <section id="panel-n5-kanji" class="tab-panel"></section>
+    <section id="panel-n5-vocab" class="tab-panel"></section>
+    <section id="panel-n5-jukugo" class="tab-panel"></section>
+    <section id="panel-n5-words" class="tab-panel"></section>
+    <section id="panel-n5-particles" class="tab-panel"></section>
+    <section id="panel-n5-counters" class="tab-panel"></section>
+    <section id="panel-n5-grammar" class="tab-panel"></section>
+
+    <!-- N4 Panels -->
+    <section id="panel-n4-kanji" class="tab-panel"></section>
+    <section id="panel-n4-vocab" class="tab-panel"></section>
+    <section id="panel-n4-jukugo" class="tab-panel"></section>
+    <section id="panel-n4-words" class="tab-panel"></section>
+    <section id="panel-n4-particles" class="tab-panel"></section>
+    <section id="panel-n4-counters" class="tab-panel"></section>
+    <section id="panel-n4-grammar" class="tab-panel"></section>
+  </main>
+
+  <svg id="svg-measure" style="position:fixed; left:-9999px; top:-9999px; width:109px; height:109px;" viewBox="0 0 109 109"></svg>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. SHARED UTILITIES & KANJIVG LOADER
+    // =========================================================================
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const svgCache = new Map();
+
+    function speakJP(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    async function fetchKanjiVG(char) {
+      if (svgCache.has(char)) return svgCache.get(char);
+      const hex = char.codePointAt(0).toString(16).toLowerCase().padStart(5, "0");
+      const urls = [
+        `https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/${hex}.svg`,
+        `https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/${hex}.svg`
+      ];
+      let svgText = null;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) { svgText = await res.text(); break; }
+        } catch (_) {}
+      }
+      if (!svgText) throw new Error("KanjiVG unavailable");
+      const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+      let pNodes = Array.from(doc.querySelectorAll('g[id^="kvg:StrokePaths"] path[d]'));
+      if (!pNodes.length) pNodes = Array.from(doc.querySelectorAll("path[d]"));
+      const helper = document.getElementById("svg-measure");
+      if (helper) helper.innerHTML = "";
+      const paths = pNodes.map(n => {
+        const d = n.getAttribute("d");
+        let length = 100, start = { x: 54, y: 54 };
+        if (helper) {
+          const tmp = document.createElementNS(SVG_NS, "path");
+          tmp.setAttribute("d", d);
+          helper.appendChild(tmp);
+          try {
+            length = tmp.getTotalLength() || 100;
+            const pt = tmp.getPointAtLength(0);
+            start = { x: pt.x, y: pt.y };
+          } catch (_) {}
+        }
+        return { d, length, start };
+      });
+      if (helper) helper.innerHTML = "";
+      const numbers = Array.from(doc.querySelectorAll('g[id^="kvg:StrokeNumbers"] text')).map(n => ({
+        text: (n.textContent || "").trim(),
+        transform: n.getAttribute("transform") || "",
+        x: n.getAttribute("x") || "",
+        y: n.getAttribute("y") || ""
+      }));
+      const parsed = { paths, numbers };
+      svgCache.set(char, parsed);
+      return parsed;
+    }
+
+    function parsePipe(raw, mapper) {
+      return raw.trim().split("\n").filter(Boolean).map((line, idx) => mapper(line.split("|"), idx));
+    }
+
+    // =========================================================================
+    // 2. COMPACT DATASETS — JLPT N5 (LESSONS 1–25)
+    // =========================================================================
+    let N5_UNIT_TITLES = [
+      "Unit 1: Days & Nature", "Unit 2: Numbers & Currency", "Unit 3: Education, Jobs & People",
+      "Unit 4: Time & Frequency", "Unit 5: Movement & Transit", "Unit 6: Basic Adjectives & Colors",
+      "Unit 7: Positions, Family & Food", "Unit 8: Direction & Gender", "Unit 9: Daily Actions & Friends",
+      "Unit 10: Drinks, Media & Languages", "Unit 11: Exchanges, Travel & Study", "Unit 12: Motion & Weather",
+      "Unit 13: Descriptive Opposites", "Unit 14: Na-Adj, Transit & Work", "Unit 15: Directions, Cooking & Body",
+      "Unit 16: Thought, Speech & Writing", "Unit 17: Places, Clothes & Music", "Unit 18: Seasons, Buildings & Health",
+      "Unit 19: Home, Family & Measure", "Unit 20: Rooms, Actions & Concepts"
+    ];
+
+    const N5_KANJI_RAW = `1|日|4|Sun, day|ひ, -び, -か|ニチ, ジツ|日本 (にほん);毎日 (まいにち);日曜日 (にちようび)
+1|月|4|Moon, month|つき|ゲツ, ガツ|一月 (いちがつ);先月 (せんげつ);月曜日 (げつようび)
+1|火|4|Fire|ひ|カ|火事 (かじ);火曜日 (かようび)
+1|水|4|Water|みず|スイ|水 (みず);水道 (すいどう);水曜日 (すいようび)
+1|木|4|Tree, wood|き|ボク, モク|木 (き);木曜日 (もくようび)
+1|金|8|Gold, money|かね|キン, コン|お金 (おかね);金曜日 (きんようび)
+1|土|3|Soil, earth|つち|ド, ト|土 (つち);土地 (とち);土曜日 (どようび)
+1|山|3|Mountain|やま|サン|山 (やま);火山 (かざん);山田 (やまだ)
+1|川|3|River|かわ|セン|川 (かわ);山川 (やまかわ)
+1|田|5|Rice paddy|た|デン|田中 (たなか);田舎 (いなか)
+2|一|1|One|ひと-, ひとつ|イチ, イツ|一つ (ひとつ);一人 (ひとり)
+2|二|2|Two|ふた-, ふたつ|ニ|二つ (ふたつ);二人 (ふたり);二十日 (はつか)
+2|三|3|Three|み-, みっつ|サン|三つ (みっつ);三日 (みっか)
+2|四|5|Four|よ-, よん|シ|四つ (よっつ);四月 (しがつ);四日 (よっか)
+2|五|4|Five|いつつ|ゴ|五つ (いつつ);五日 (いつか)
+2|六|4|Six|むっつ|ロク|六つ (むっつ);六日 (むいか)
+2|七|2|Seven|ななつ|シチ|七つ (ななつ);七月 (しちがつ)
+2|八|2|Eight|やっつ|ハチ|八つ (やっつ);八日 (ようか)
+2|九|2|Nine|ここのつ|キュウ, ク|九つ (ここのつ);九月 (くがつ)
+2|十|2|Ten|とお|ジュウ, ジッ|十日 (とおか);十分 (じゅっぷん)
+2|百|6|Hundred|—|ヒャク|百円 (ひゃくえん);三百 (さんびゃく)
+2|千|3|Thousand|ち|セン|千円 (せんえん);三千 (さんぜん)
+2|万|3|Ten thousand|—|マン, バン|一万 (いちまん);一万円 (いちまんえん)
+2|円|4|Yen, circle|まるい|エン|百円 (ひゃくえん);円 (えん)
+3|学|8|Study, learning|まなぶ|ガク|学生 (がくせい);大学 (だいがく);学校 (がっこう)
+3|生|5|Life, birth|いきる, うまれる|セイ, ショウ|先生 (せんせい);生活 (せいかつ)
+3|先|6|Previous, ahead|さき|セン|先生 (せんせい);先週 (せんしゅう)
+3|会|6|Meet, society|あう|カイ, エ|会社 (かいしゃ);会う (あう);会議 (かいぎ)
+3|社|7|Company, shrine|やしろ|シャ|会社 (かいしゃ);社員 (しゃいん);社会 (しゃかい)
+3|員|10|Member, staff|—|イン|会社員 (かいしゃいん);駅員 (えきいん)
+3|医|7|Doctor, medicine|—|イ|医者 (いしゃ);医学 (いがく)
+3|者|8|Person, someone|もの|シャ|医者 (いしゃ);学者 (がくしゃ)
+3|本|5|Book, origin|もと|ホン|本 (ほん);日本 (にほん);本屋 (ほんや)
+3|中|4|Middle, inside|なか|チュウ|中 (なか);中国 (ちゅうごく);一日中 (いちにちじゅう)
+3|国|8|Country|くに|コク|国 (くに);外国 (がいこく);帰国 (きこく)
+3|人|2|Person|ひと|ジン, ニン|日本人 (にほんじん);大人 (おとな);三人 (さんにん)
+4|今|4|Now|いま|コン, キン|今 (いま);今日 (きょう);今週 (こんしゅう)
+4|朝|12|Morning|あさ|チョウ|朝 (あさ);今朝 (けさ);毎朝 (まいあさ)
+4|昼|9|Noon, daytime|ひる|チュウ|昼 (ひる);昼休み (ひるやすみ)
+4|晩|12|Evening, night|—|バン|今晩 (こんばん);毎晩 (まいばん)
+4|時|10|Time, hour|とき|ジ|時間 (じかん);何時 (なんじ);時計 (とけい)
+4|分|4|Minute, understand|わける, わかる|ブン, フン|五分 (ごふん);半分 (はんぶん);分かる (わかる)
+4|半|5|Half|なかば|ハン|半分 (はんぶん);三時半 (さんじはん)
+4|午|4|Noon|—|ゴ|午前 (ごぜん);午後 (ごご)
+4|前|9|Before, in front|まえ|ゼン|前 (まえ);名前 (なまえ);午前 (ごぜん)
+4|後|9|After, behind|あと, うしろ|ゴ, コウ|後ろ (うしろ);午後 (ごご)
+4|休|6|Rest, holiday|やすむ|キュウ|休む (やすむ);夏休み (なつやすみ)
+4|毎|6|Every|—|マイ|毎日 (まいにち);毎週 (まいしゅう)
+4|何|7|What, how many|なに, なん|カ|何 (なに);何人 (なんにん)
+5|行|6|Go, conduct|いく, おこなう|コウ, ギョウ|行く (いく);銀行 (ぎんこう);旅行 (りょこう)
+5|来|7|Come, next|くる|ライ|来る (くる);来週 (らいしゅう);来年 (らいねん)
+5|校|10|School|—|コウ|学校 (がっこう);高校 (こうこう)
+5|週|11|Week|—|シュウ|今週 (こんしゅう);週末 (しゅうまつ)
+5|去|5|Past, leave|さる|キョ, コ|去年 (きょねん);過去 (かこ)
+5|年|6|Year|とし|ネン|今年 (ことし);去年 (きょねん)
+5|駅|14|Station|—|エキ|駅 (えき);東京駅 (とうきょうえき)
+5|電|13|Electricity|—|デン|電車 (でんしゃ);電話 (でんわ);電気 (でんき)
+5|車|7|Car, wheel|くるま|シャ|車 (くるま);電車 (でんしゃ);自転車 (じてんしゃ)
+5|自|6|Self|みずから|ジ, シ|自分 (じぶん);自動車 (じどうしゃ)
+5|転|11|Revolve, turn|ころがる|テン|自転車 (じてんしゃ);運転 (うんてん)
+5|動|11|Move|うごく|ドウ|動く (うごく);動物 (どうぶつ)
+6|高|10|High, expensive|たかい|コウ|高い (たかい);高校 (こうこう)
+6|安|6|Cheap, peaceful|やすい|アン|安い (やすい);安心 (あんしん)
+6|大|3|Big, large|おおきい|ダイ, タイ|大きい (おおきい);大学 (だいがく)
+6|小|3|Small, little|ちいさい|ショウ|小さい (ちいさい);小学校 (しょうがっこう)
+6|新|13|New|あたらしい|シン|新しい (あたらしい);新聞 (しんぶん)
+6|古|5|Old|ふるい|コ|古い (ふるい);中古 (ちゅうこ)
+6|青|8|Blue, green|あお, あおい|セイ, ショウ|青い (あおい);青年 (せいねん)
+6|白|5|White|しろ, しろい|ハク, ビャク|白い (しろい);面白い (おもしろい)
+6|赤|7|Red|あか, あかい|セキ, シャク|赤い (あかい);赤ちゃん (あかちゃん)
+6|黒|11|Black|くろ, くろい|コク|黒い (くろい);黒板 (こくばん)
+7|上|3|Up, above|うえ, あがる|ジョウ|上 (うえ);上手 (じょうず)
+7|下|3|Down, below|した, さがる|カ, ゲ|下 (した);地下鉄 (ちかてつ)
+7|父|4|Father|ちち|フ|父 (ちち);お父さん (おとうさん)
+7|母|5|Mother|はは|ボ|母 (はは);お母さん (おかあさん)
+7|子|3|Child|こ|シ, ス|子供 (こども);男の子 (おとこのこ)
+7|手|4|Hand|て|シュ|手 (て);手紙 (てがみ);歌手 (かしゅ)
+7|好|6|Like, fond of|すく, このむ|コウ|好き (すき);大好き (だいすき)
+7|主|5|Master, main|ぬし, おも|シュ, ス|主人 (しゅじん);ご主人 (ごしゅじん)
+7|肉|6|Meat|—|ニク|肉 (にく);牛肉 (ぎゅうにく)
+7|魚|11|Fish|さかな|ギョ|魚 (さかな);金魚 (きんぎょ)
+7|食|9|Eat, food|たべる|ショク|食べる (たべる);食べ物 (たべもの)
+7|飲|12|Drink|のむ|イン|飲む (のむ);飲み物 (のみもの)
+7|物|8|Thing, object|もの|ブツ, モツ|食べ物 (たべもの);建物 (たてもの)
+8|近|7|Near, close|ちかい|キン|近い (ちかい);最近 (さいきん)
+8|間|12|Interval, between|あいだ, ま|カン, ケン|時間 (じかん);人間 (にんげん)
+8|右|5|Right|みぎ|ウ, ユウ|右 (みぎ);左右 (さゆう)
+8|左|5|Left|ひだり|サ|左 (ひだり);左手 (ひだりて)
+8|外|5|Outside, foreign|そと, ほか|ガイ, ゲ|外 (そと);外国 (がいこく)
+8|男|7|Man, male|おとこ|ダン, ナン|男 (おとこ);長男 (ちょうなん)
+8|女|3|Woman, female|おんな|ジョ, ニョ|女 (おんな);彼女 (かのじょ)
+8|犬|4|Dog|いぬ|ケン|犬 (いぬ);子犬 (こいぬ)
+9|書|10|Write|かく|ショ|書く (かく);図書館 (としょかん)
+9|聞|14|Hear, listen, ask|きく|ブン, モン|聞く (きく);新聞 (しんぶん)
+9|読|14|Read|よむ|ドク, トク|読む (よむ);読書 (どくしょ)
+9|見|7|See, look|みる|ケン|見る (みる);意見 (いけん)
+9|話|13|Speak, story|はなす, はなし|ワ|話す (はなす);電話 (でんわ);会話 (かいわ)
+9|買|12|Buy|かう|バイ|買う (かう);買い物 (かいもの)
+9|起|10|Wake up, occur|おきる, おこす|キ|起きる (おきる);起こす (おこす)
+9|帰|10|Return home|かえる|キ|帰る (かえる);帰国 (きこく)
+9|友|4|Friend|とも|ユウ|友達 (ともだち);親友 (しんゆう)
+9|達|12|Reach, plural|—|タツ|友達 (ともだち);私たち (わたしたち)
+10|茶|9|Tea|—|チャ, サ|お茶 (おちゃ);喫茶店 (きっさてん)
+10|酒|10|Alcohol, sake|さけ|シュ|お酒 (おさけ);日本酒 (にほんしゅ)
+10|写|5|Copy, photograph|うつす|シャ|写真 (しゃしん);写す (うつす)
+10|真|10|True, reality|ま|シン|写真 (しゃしん);真ん中 (まんなか)
+10|紙|10|Paper|かみ|シ|紙 (かみ);手紙 (てがみ)
+10|映|9|Reflect, project|うつる, うつす|エイ|映画 (えいが);映画館 (えいがかん)
+10|画|8|Picture, stroke|—|ガ, カク|映画 (えいが);計画 (けいかく)
+10|店|8|Shop, store|みせ|テン|店 (みせ);店員 (てんいん)
+10|英|8|England, English|—|エイ|英語 (えいご);英会話 (えいかいわ)
+10|語|14|Language, word|かたる|ゴ|日本語 (にほんご);英語 (えいご)
+11|送|9|Send|おくる|ソウ|送る (おくる);送料 (そうりょう)
+11|切|4|Cut|きる|セツ, サイ|切る (きる);切手 (きって);大切 (たいせつ)
+11|貸|12|Lend|かす|タイ|貸す (かす);貸し出し (かしだし)
+11|借|10|Borrow|かりる|シャク|借りる (かりる);借金 (しゃっきん)
+11|旅|10|Travel, trip|たび|リョ|旅行 (りょこう);旅館 (りょかん)
+11|教|11|Teach|おしえる|キョウ|教える (おしえる);教室 (きょうしつ)
+11|習|11|Learn, practice|ならう|シュウ|習う (ならう);練習 (れんしゅう)
+11|勉|10|Exertion|—|ベン|勉強 (べんきょう)
+11|強|11|Strong|つよい|キョウ, ゴウ|強い (つよい);勉強 (べんきょう)
+11|花|7|Flower|はな|カ|花 (はな);花見 (はなみ);花火 (はなび)
+12|歩|8|Walk|あるく|ホ, ブ|歩く (あるく);散歩 (さんぽ)
+12|待|9|Wait|まつ|タイ|待つ (まつ);招待 (しょうたい)
+12|立|5|Stand|たつ, たてる|リツ|立つ (たつ);国立 (こくりつ)
+12|止|4|Stop|とまる, とめる|シ|止まる (とまる);中止 (ちゅうし)
+12|雨|8|Rain|あめ|ウ|雨 (あめ);大雨 (おおあめ)
+12|入|2|Enter, put in|はいる, いれる|ニュウ|入る (はいる);入口 (いりぐち)
+12|出|5|Exit, go out|でる, だす|シュツ|出る (でる);出口 (でぐち)
+12|売|7|Sell|うる|バイ|売る (うる);売り場 (うりば)
+12|使|8|Use|つかう|シ|使う (つかう);大使館 (たいしかん)
+12|作|7|Make, create|つくる|サク, サ|作る (つくる);作文 (さくぶん)
+13|明|8|Bright, clear|あかるい|メイ, ミョウ|明るい (あかるい);明日 (あした)
+13|暗|13|Dark|くらい|アン|暗い (くらい);暗記 (あんき)
+13|広|5|Wide, spacious|ひろい|コウ|広い (ひろい);広場 (ひろば)
+13|多|6|Many, much|おおい|タ|多い (おおい);多分 (たぶん)
+13|少|4|Few, little|すくない, すこし|ショウ|少ない (すくない);少し (すこし)
+13|長|8|Long, leader|ながい|チョウ|長い (ながい);社長 (しゃちょう)
+13|短|12|Short|みじかい|タン|短い (みじかい);短大 (たんだい)
+13|悪|11|Bad, evil|わるい|アク, オ|悪い (わるい);悪口 (わるぐち)
+13|重|9|Heavy, important|おもい|ジュウ, チョウ|重い (おもい);体重 (たいじゅう)
+13|軽|12|Light (weight)|かるい|ケイ|軽い (かるい);軽食 (けいしょく)
+13|早|6|Early, fast|はやい|ソウ, サッ|早い (はやい);早朝 (そうちょう)
+14|便|9|Convenience, mail|たより|ベン, ビン|便利 (べんり);不便 (ふべん)
+14|利|7|Profit, advantage|きく|リ|便利 (べんり);利用 (りよう)
+14|元|4|Origin, former|もと|ゲン, ガン|元気 (げんき);元日 (がんじつ)
+14|気|6|Spirit, air, mood|—|キ, ケ|元気 (げんき);天気 (てんき)
+14|親|16|Parent, intimate|おや, したしい|シン|親 (おや);親切 (しんせつ)
+14|有|6|Exist, possess|ある|ユウ, ウ|有名 (ゆうめい);有料 (ゆうりょう)
+14|名|6|Name, famous|な|メイ, ミョウ|名前 (なまえ);有名 (ゆうめい)
+14|地|6|Ground, earth|—|チ, ジ|地下鉄 (ちかてつ);地図 (ちず)
+14|鉄|13|Iron|—|テツ|地下鉄 (ちかてつ);鉄道 (てつどう)
+14|仕|5|Serve, do|つかえる|シ, ジ|仕事 (しごと);仕方 (しかた)
+14|事|8|Matter, thing|こと|ジ, ズ|仕事 (しごと);食事 (しょくじ)
+15|東|8|East|ひがし|トウ|東 (ひがし);東京 (とうきょう)
+15|西|6|West|にし|セイ, サイ|西 (にし);関西 (かんさい)
+15|南|9|South|みなみ|ナン, ナ|南 (みなみ);南口 (みなみぐち)
+15|北|5|North|きた|ホク|北 (きた);北海道 (ほっかいどう)
+15|京|8|Capital|—|キョウ, ケイ|東京 (とうきょう);京都 (きょうと)
+15|夜|8|Night|よ, よる|ヤ|夜 (よる);今夜 (こんや)
+15|料|10|Fee, ingredient|—|リョウ|料理 (りょうり);料金 (りょうきん)
+15|理|11|Reason, logic|—|リ|料理 (りょうり);無理 (むり)
+15|口|3|Mouth, opening|くち|コウ, ク|口 (くち);入口 (いりぐち);人口 (じんこう)
+15|目|5|Eye, item|め|モク, ボク|目 (め);目的 (もくてき)
+15|足|7|Foot, leg, suffice|あし, たる|ソク|足 (あし);足りる (たりる)
+15|曜|18|Day of the week|—|ヨウ|曜日 (ようび);月曜日 (げつようび)
+16|降|10|Descend, fall|おりる, ふる|コウ|降りる (おりる);降る (ふる)
+16|思|9|Think|おもう|シ|思う (おもう);思い出 (おもいで)
+16|寝|13|Sleep, lie down|ねる|シン|寝る (ねる);昼寝 (ひるね)
+16|終|11|End, finish|おわる|シュウ|終わる (おわる);最終 (さいしゅう)
+16|言|7|Say, word|いう, こと|ゲン, ゴン|言う (いう);言葉 (ことば)
+16|知|8|Know|しる|チ|知る (しる);知り合い (しりあい)
+16|同|6|Same|おなじ|ドウ|同じ (おなじ);同時 (どうじ)
+16|漢|13|China, Han|—|カン|漢字 (かんじ)
+16|字|6|Character, letter|あざ|ジ|字 (じ);漢字 (かんじ)
+16|方|4|Direction, way|かた|ホウ|読み方 (よみかた);夕方 (ゆうがた)
+17|図|7|Map, drawing|はかる|ズ, ト|地図 (ちず);図書館 (としょかん)
+17|館|16|Building, hall|やかた|カン|図書館 (としょかん);映画館 (えいがかん)
+17|銀|14|Silver|—|ギン|銀行 (ぎんこう);銀行員 (ぎんこういん)
+17|町|7|Town, street|まち|チョウ|町 (まち);下町 (したまち)
+17|住|7|Live, reside|すむ|ジュウ|住む (すむ);住所 (じゅうしょ)
+17|度|9|Degree, occurrence|たび|ド, ト|一度 (いちど);今度 (こんど)
+17|服|8|Clothes|—|フク|服 (ふく);洋服 (ようふく)
+17|着|12|Wear, arrive|きる, つく|チャク|着る (きる);着く (つく);着物 (きもの)
+17|音|9|Sound|おと, ね|オン, イン|音 (おと);音楽 (おんがく)
+17|楽|13|Music, comfort, fun|たのしい|ガク, ラク|楽しい (たのしい);音楽 (おんがく)
+17|持|9|Hold, have|もつ|ジ|持つ (もつ);気持ち (きもち)
+18|春|9|Spring|はる|シュン|春 (はる);春休み (はるやすみ)
+18|夏|10|Summer|なつ|カ, ゲ|夏 (なつ);夏休み (なつやすみ)
+18|秋|9|Autumn|あき|シュウ|秋 (あき)
+18|冬|5|Winter|ふゆ|トウ|冬 (ふゆ);冬休み (ふゆやすみ)
+18|道|12|Road, way|みち|ドウ, トウ|道 (みち);水道 (すいどう)
+18|堂|11|Hall|—|ドウ|食堂 (しょくどう);講堂 (こうどう)
+18|建|9|Build|たてる, たつ|ケン, コン|建てる (たてる);建物 (たてもの)
+18|病|10|Illness, sick|やむ, やまい|ビョウ|病気 (びょうき);病院 (びょういん)
+18|院|10|Institution|—|イン|病院 (びょういん);大学院 (だいがくいん)
+18|体|7|Body|からだ|タイ, テイ|体 (からだ);体重 (たいじゅう)
+18|運|12|Carry, luck|はこぶ|ウン|運ぶ (はこぶ);運転 (うんてん);運動 (うんどう)
+18|乗|9|Ride, board|のる, のせる|ジョウ|乗る (のる);乗り物 (のりもの)
+19|家|10|House, family|いえ, うち|カ, ケ|家 (いえ);家族 (かぞく);家内 (かない)
+19|内|4|Inside, within|うち|ナイ, ダイ|家内 (かない);国内 (こくない)
+19|族|11|Tribe, family|—|ゾク|家族 (かぞく);水族館 (すいぞくかん)
+19|兄|5|Older brother|あに|ケイ, キョウ|兄 (あに);兄弟 (きょうだい)
+19|弟|7|Younger brother|おとうと|テイ, ダイ|弟 (おとうと);兄弟 (きょうだい)
+19|奥|12|Interior, wife|おく|オウ|奥さん (おくさん);奥 (おく)
+19|姉|8|Older sister|あね|シ|姉 (あね);姉妹 (しまい)
+19|妹|8|Younger sister|いもうと|マイ|妹 (いもうと);姉妹 (しまい)
+19|海|9|Sea, ocean|うみ|カイ|海 (うみ);海外 (かいがい)
+19|計|9|Measure, plan|はかる|ケイ|時計 (とけい);計画 (けいかく)
+20|部|11|Section, department|—|ブ|部屋 (へや);部長 (ぶちょう)
+20|屋|9|Roof, shop|や|オク|部屋 (へや);本屋 (ほんや);屋上 (おくじょう)
+20|室|9|Room|むろ|シツ|教室 (きょうしつ);地下室 (ちかしつ)
+20|窓|11|Window|まど|ソウ|窓 (まど);窓口 (まどぐち)
+20|開|12|Open|ひらく, あける|カイ|開ける (あける);開始 (かいし)
+20|閉|11|Close|しめる, とじる|ヘイ|閉める (しめる);閉店 (へいてん)
+20|歌|14|Song, sing|うた, うたう|カ|歌 (うた);歌う (うたう);歌手 (かしゅ)
+20|意|13|Idea, meaning|—|イ|意味 (いみ);意見 (いけん)
+20|味|8|Taste, flavor|あじ|ミ|味 (あじ);意味 (いみ)
+20|天|4|Heaven, sky|あめ, あま-|テン|天気 (てんき)
+20|考|6|Think, consider|かんがえる|コウ|考える (かんがえる);考え (かんがえ)`;
+
+    let N5_KANJI = parsePipe(N5_KANJI_RAW, (p, idx) => ({
+      unitId: Number(p[0]), unitTitle: N5_UNIT_TITLES[Number(p[0]) - 1],
+      k: p[1], s: Number(p[2]), m: p[3], kun: p[4], on: p[5], v: p[6].split(";"), idx
+    }));
+
+    const N5_VOCAB_RAW = `1|私|わたし|watashi|I|Noun
+1|先生|せんせい|sensei|teacher|Noun
+1|学生|がくせい|gakusei|student|Noun
+1|会社員|かいしゃいん|kaishain|company employee|Noun
+1|医者|いしゃ|isha|doctor|Noun
+1|大学|だいがく|daigaku|university|Noun
+1|病院|びょういん|byouin|hospital|Noun
+2|本|ほん|hon|book|Noun
+2|辞書|じしょ|jisho|dictionary|Noun
+2|新聞|しんぶん|shinbun|newspaper|Noun
+2|時計|とけい|tokei|watch, clock|Noun
+2|傘|かさ|kasa|umbrella|Noun
+2|鞄|かばん|kaban|bag|Noun
+2|テレビ|てれび|terebi|television|Katakana
+3|教室|きょうしつ|kyoushitsu|classroom|Noun
+3|食堂|しょくどう|shokudou|dining hall|Noun
+3|事務所|じむしょ|jimusho|office|Noun
+3|会議室|かいぎしつ|kaigishitsu|conference room|Noun
+3|部屋|へや|heya|room|Noun
+3|エレベーター|えれべーたー|erebeetaa|elevator|Katakana
+4|起きます|おきます|okimasu|wake up|Verb
+4|寝ます|ねます|nemasu|sleep|Verb
+4|働きます|はたらきます|hatarakimasu|work|Verb
+4|休みます|やすみます|yasumimasu|rest|Verb
+4|勉強します|べんきょうします|benkyoushimasu|study|Verb
+4|終わります|おわります|owarimasu|finish|Verb
+5|行きます|いきます|ikimasu|go|Verb
+5|来ます|きます|kimasu|come|Verb
+5|帰ります|かえります|kaerimasu|return home|Verb
+5|電車|でんしゃ|densha|train|Noun
+5|地下鉄|ちかてつ|chikatetsu|subway|Noun
+5|自転車|じてんしゃ|jitensha|bicycle|Noun
+6|食べます|たべます|tabemasu|eat|Verb
+6|飲みます|のみます|nomimasu|drink|Verb
+6|見ます|みます|mimasu|see, watch|Verb
+6|聞きます|ききます|kikimasu|hear, listen|Verb
+6|読みます|よみます|yomimasu|read|Verb
+6|書きます|かきます|kakimasu|write|Verb
+6|買います|かいます|kaimasu|buy|Verb
+7|切ります|きります|kirimasu|cut|Verb
+7|送ります|おくります|okurimasu|send|Verb
+7|あげます|あげます|agemasu|give|Verb
+7|もらいます|もらいます|moraimasu|receive|Verb
+7|貸します|かします|kashimasu|lend|Verb
+7|借ります|かります|karimasu|borrow|Verb
+7|教えます|おしえます|oshiemasu|teach|Verb
+7|習います|ならいます|naraimasu|learn|Verb
+8|大きい|おおきい|ookii|big|Adjective
+8|小さい|ちいさい|chiisai|small|Adjective
+8|新しい|あたらしい|atarashii|new|Adjective
+8|古い|ふるい|furui|old|Adjective
+8|高い|たかい|takai|expensive, high|Adjective
+8|安い|やすい|yasui|cheap|Adjective
+8|きれい|きれい|kirei|beautiful, clean|Adjective
+8|静か|しずか|shizuka|quiet|Adjective
+8|便利|べんり|benri|convenient|Adjective
+9|分かります|わかります|wakarimasu|understand|Verb
+9|あります|あります|arimasu|have, exist|Verb
+9|好き|すき|suki|like|Adjective
+9|嫌い|きらい|kirai|dislike|Adjective
+9|上手|じょうず|jouzu|skillful|Adjective
+9|下手|へた|heta|unskillful|Adjective
+9|料理|りょうり|ryouri|cooking|Noun
+9|音楽|おんがく|ongaku|music|Noun
+10|います|います|imasu|exist (living)|Verb
+10|上|うえ|ue|above, on|Noun
+10|下|した|shita|below, under|Noun
+10|前|まえ|mae|front|Noun
+10|後ろ|うしろ|ushiro|behind|Noun
+10|右|みぎ|migi|right|Noun
+10|左|ひだり|hidari|left|Noun
+11|かかります|かかります|kakarimasu|take (time/money)|Verb
+11|家族|かぞく|kazoku|family|Noun
+11|兄弟|きょうだい|kyoudai|siblings|Noun
+11|切手|きって|kitte|postage stamp|Noun
+11|外国|がいこく|gaikoku|foreign country|Noun
+12|簡単|かんたん|kantan|easy, simple|Adjective
+12|近い|ちかい|chikai|near|Adjective
+12|遠い|とおい|tooi|far|Adjective
+12|速い|はやい|hayai|fast|Adjective
+12|遅い|おそい|osoi|slow, late|Adjective
+12|季節|きせつ|kisetsu|season|Noun
+13|遊びます|あそびます|asobimasu|play|Verb
+13|泳ぎます|およぎます|oyogimasu|swim|Verb
+13|疲れます|つかれます|tsukaremasu|get tired|Verb
+13|結婚します|けっこんします|kekkonshimasu|marry|Verb
+13|買い物します|かいものします|kaimonoshimasu|shop|Verb
+13|散歩します|さんぽします|sanposhimasu|take a walk|Verb
+14|つけます|つけます|tsukemasu|turn on|Verb
+14|消します|けします|keshimasu|turn off|Verb
+14|開けます|あけます|akemasu|open|Verb
+14|閉めます|しめます|shimemasu|close|Verb
+14|急ぎます|いそぎます|isogimasu|hurry|Verb
+14|待ちます|まちます|machimasu|wait|Verb
+14|持ちます|もちます|mochimasu|hold, carry|Verb
+14|手伝います|てつだいます|tetsudaimasu|help|Verb
+15|置きます|おきます|okimasu|put, place|Verb
+15|作ります|つくります|tsukurimasu|make|Verb
+15|売ります|うります|urimasu|sell|Verb
+15|知ります|しります|shirimasu|get to know|Verb
+15|住みます|すみます|sumimasu|live|Verb
+15|研究します|けんきゅうします|kenkyuushimasu|research|Verb
+16|乗ります|のります|norimasu|ride|Verb
+16|降ります|おります|orimasu|get off|Verb
+16|乗り換えます|のりかえます|norikaemasu|transfer|Verb
+16|浴びます|あびます|abimasu|take (shower)|Verb
+16|入れます|いれます|iremasu|put in|Verb
+16|出します|だします|dashimasu|take out|Verb
+16|入ります|はいります|hairimasu|enter|Verb
+16|出ます|でます|demasu|exit|Verb
+17|覚えます|おぼえます|oboemasu|memorize|Verb
+17|忘れます|わすれます|wasuremasu|forget|Verb
+17|なくします|なくします|nakushimasu|lose|Verb
+17|払います|はらいます|haraimasu|pay|Verb
+17|返します|かえします|kaeshimasu|return (item)|Verb
+17|出かけます|でかけます|dekakemasu|go out|Verb
+17|脱ぎます|ぬぎます|nugimasu|take off|Verb
+18|できます|できます|dekimasu|be able to|Verb
+18|洗います|あらいます|araimasu|wash|Verb
+18|弾きます|ひきます|hikimasu|play (instrument)|Verb
+18|歌います|うたいます|utaimasu|sing|Verb
+18|集めます|あつめます|atsumemasu|collect|Verb
+18|捨てます|すてます|sutemasu|throw away|Verb
+18|運転します|うんてんします|untenshimasu|drive|Verb
+19|登ります|のぼります|noborimasu|climb|Verb
+19|泊まります|とまります|tomarimasu|stay (hotel)|Verb
+19|掃除します|そうじします|soujishimasu|clean|Verb
+19|洗濯します|せんたくします|sentakushimasu|do laundry|Verb
+19|なります|なります|narimasu|become|Verb
+19|だんだん|だんだん|dandan|gradually|Adverb
+20|要ります|いります|irimasu|need|Verb
+20|調べます|しらべます|shirabemasu|check, look up|Verb
+20|修理します|しゅうりします|shuurishimasu|repair|Verb
+20|いろいろ|いろいろ|iroiro|various|Adverb
+21|思います|おもいます|omoimasu|think|Verb
+21|言います|いいます|iimasu|say|Verb
+21|勝ちます|かちます|kachimasu|win|Verb
+21|負けます|まけます|makemasu|lose|Verb
+21|役に立ちます|やくにたちます|yakunitachimasu|be useful|Verb
+21|たぶん|たぶん|tabun|probably|Adverb
+22|着ます|きます|kimasu|wear (top)|Verb
+22|履きます|はきます|hakimasu|wear (shoes/pants)|Verb
+22|かぶります|かぶります|kaburimasu|put on (hat)|Verb
+22|生まれます|うまれます|umaremasu|be born|Verb
+22|約束|やくそく|yakusoku|promise, appointment|Noun
+23|聞きます|ききます|kikimasu|ask (teacher)|Verb
+23|回します|まわします|mawashimasu|turn (knob)|Verb
+23|引きます|ひきます|hikimasu|pull|Verb
+23|変えます|かえます|kaemasu|change|Verb
+23|歩きます|あるきます|arukimasu|walk|Verb
+23|渡ります|わたります|watarimasu|cross (bridge)|Verb
+23|曲がります|まがります|magarimasu|turn (corner)|Verb
+24|くれます|くれます|kuremasu|give (to me)|Verb
+24|直します|なおします|naoshimasu|repair, correct|Verb
+24|紹介します|しょうかいします|shoukaishimasu|introduce|Verb
+24|案内します|あんないします|annaishimasu|guide, show around|Verb
+24|説明します|せつめいします|setsumeishimasu|explain|Verb
+25|考えます|かんがえます|kangaemasu|think, consider|Verb
+25|着きます|つきます|tsukimasu|arrive|Verb
+25|足ります|たります|tarimasu|be enough|Verb
+25|もし|もし|moshi|if (by any chance)|Adverb
+25|いくら|いくら|ikura|no matter how much|Adverb`;
+
+    let N5_VOCAB = parsePipe(N5_VOCAB_RAW, p => ({
+      l: Number(p[0]), w: p[1], r: p[2], ro: p[3], m: p[4], c: p[5]
+    }));
+
+    let N5_JUKUGO_THEMES = [
+      { id: 1, title: "1. Time, Calendar & Seasons", items: [["今日","きょう","Today","今+日",1],["明日","あした","Tomorrow","明+日",1],["今朝","けさ","This morning","今+朝",1],["今晩","こんばん","Tonight","今+晩",0],["今週","こんしゅう","This week","今+週",0],["先週","せんしゅう","Last week","先+週",0],["来週","らいしゅう","Next week","来+週",0],["今年","ことし","This year","今+年",1],["去年","きょねん","Last year","去+年",0],["来年","らいねん","Next year","来+年",0],["毎日","まいにち","Every day","毎+日",0],["午前","ごぜん","Morning, AM","午+前",0],["午後","ごご","Afternoon, PM","午+後",0],["時間","じかん","Time, hour","時+間",0],["時計","とけい","Clock, watch","時+計",1]] },
+      { id: 2, title: "2. Numbers, Counters & Money", items: [["一人","ひとり","One person","一+人",1],["二人","ふたり","Two people","二+人",1],["三人","さんにん","Three people","三+人",0],["何人","なんにん","How many people","何+人",0],["半分","はんぶん","Half","半+分",0],["半年","はんとし","Half a year","半+年",0],["一度","いちど","Once","一+度",0],["今度","こんど","Next time","今+度",0],["百円","ひゃくえん","100 yen","百+円",0],["料金","りょうきん","Fee, charge","料+金",0],["借金","しゃっきん","Debt, loan","借+金",0]] },
+      { id: 3, title: "3. People & Family", items: [["日本人","にほんじん","Japanese person","日本+人",0],["外国人","がいこくじん","Foreigner","外国+人",0],["大人","おとな","Adult","大+人",1],["人間","にんげん","Human being","人+間",0],["自分","じぶん","Oneself","自+分",0],["家族","かぞく","Family","家+族",0],["家内","かない","My wife","家+内",0],["主人","しゅじん","My husband","主+人",0],["兄弟","きょうだい","Siblings","兄+弟",0],["姉妹","しまい","Sisters","姉+妹",0],["友達","ともだち","Friend","友+達",0],["人口","じんこう","Population","人+口",0]] },
+      { id: 4, title: "4. Education & Study", items: [["学校","がっこう","School","学+校",0],["小学校","しょうがっこう","Elementary school","小+学校",0],["高校","こうこう","High school","高+校",0],["大学","だいがく","University","大+学",0],["学生","がくせい","Student","学+生",0],["先生","せんせい","Teacher","先+生",0],["教室","きょうしつ","Classroom","教+室",0],["勉強","べんきょう","Study","勉+強",0],["入学","にゅうがく","Admission","入+学",0],["読書","どくしょ","Reading books","読+書",0]] },
+      { id: 5, title: "5. Work & Business", items: [["仕事","しごと","Work, job","仕+事",0],["会社","かいしゃ","Company","会+社",0],["会社員","かいしゃいん","Office worker","会社+員",0],["社長","しゃちょう","Company president","社+長",0],["部長","ぶちょう","Department head","部+長",0],["銀行員","ぎんこういん","Bank clerk","銀行+員",0],["店員","てんいん","Shop clerk","店+員",0],["医者","いしゃ","Doctor","医+者",0],["歌手","かしゅ","Singer","歌+手",0],["買い物","かいもの","Shopping","買+物",0]] },
+      { id: 6, title: "6. Places & Buildings", items: [["日本","にほん","Japan","日+本",0],["東京","とうきょう","Tokyo","東+京",0],["外国","がいこく","Foreign country","外+国",0],["海外","かいがい","Overseas","海+外",0],["地図","ちず","Map","地+図",0],["建物","たてもの","Building","建+物",0],["図書館","としょかん","Library","図+書+館",0],["映画館","えいがかん","Movie theater","映画+館",0],["病院","びょういん","Hospital","病+院",0],["銀行","ぎんこう","Bank","銀+行",0],["食堂","しょくどう","Cafeteria","食+堂",0],["部屋","へや","Room","部+屋",1]] },
+      { id: 7, title: "7. Transit & Directions", items: [["電車","でんしゃ","Train","電+車",0],["地下鉄","ちかてつ","Subway","地+下+鉄",0],["自転車","じてんしゃ","Bicycle","自+転+車",0],["自動車","じどうしゃ","Car","自+動+車",0],["乗り物","のりもの","Vehicle","乗+物",0],["運転","うんてん","Driving","運+転",0],["旅行","りょこう","Travel","旅+行",0],["入口","いりぐち","Entrance","入+口",0],["出口","でぐち","Exit","出+口",0],["左右","さゆう","Left and right","左+右",0]] },
+      { id: 8, title: "8. Food & Daily Life", items: [["食べ物","たべもの","Food","食+物",0],["飲み物","のみもの","Drink","飲+物",0],["食事","しょくじ","Meal","食+事",0],["料理","りょうり","Cooking","料+理",0],["水道","すいどう","Water supply","水+道",0],["電気","でんき","Electricity","電+気",0],["着物","きもの","Kimono","着+物",0],["切手","きって","Stamp","切+手",0],["花見","はなみ","Flower viewing","花+見",0],["花火","はなび","Fireworks","花+火",0]] },
+      { id: 9, title: "9. Media & Language", items: [["日本語","にほんご","Japanese","日本+語",0],["英語","えいご","English","英+語",0],["漢字","かんじ","Kanji","漢+字",0],["会話","かいわ","Conversation","会+話",0],["電話","でんわ","Telephone","電+話",0],["手紙","てがみ","Letter","手+紙",0],["新聞","しんぶん","Newspaper","新+聞",0],["写真","しゃしん","Photo","写+真",0],["映画","えいが","Movie","映+画",0],["音楽","おんがく","Music","音+楽",0],["意味","いみ","Meaning","意+味",0],["意見","いけん","Opinion","意+見",0]] },
+      { id: 10, title: "10. Nature, Body & Health", items: [["天気","てんき","Weather","天+気",0],["大雨","おおあめ","Heavy rain","大+雨",0],["火山","かざん","Volcano","火+山",0],["火事","かじ","Fire (blaze)","火+事",0],["動物","どうぶつ","Animal","動+物",0],["病気","びょうき","Illness","病+気",0],["元気","げんき","Healthy","元+気",0],["気持ち","きもち","Feeling","気+持",0],["運動","うんどう","Exercise","運+動",0],["体重","たいじゅう","Body weight","体+重",0]] },
+      { id: 11, title: "11. Descriptions & Opposites", items: [["便利","べんり","Convenient","便+利",0],["有名","ゆうめい","Famous","有+名",0],["親切","しんせつ","Kind","親+切",0],["大切","たいせつ","Important","大+切",0],["上手","じょうず","Skillful","上+手",1],["下手","へた","Unskillful","下+手",1],["大好き","だいすき","Love","大+好",0],["大小","だいしょう","Large & small","大+小",0],["長短","ちょうたん","Long & short","長+短",0],["白黒","しろくろ","Black & white","白+黒",0]] }
+    ];
+
+    const N5_VERBS_RAW = `4|II|起きます (おきます)|wake up|起きる|起きない|起きた|起きて|起きたい
+4|II|寝ます (ねます)|sleep|寝る|寝ない|寝た|寝て|寝たい
+4|I|働きます (はたらきます)|work|働く|働かない|働いた|働いて|働きたい
+4|I|休みます (やすみます)|rest|休む|休まない|休んだ|休んで|休みたい
+4|III|勉強します (べんきょう〜)|study|勉強する|勉強しない|勉強した|勉強して|勉強したい
+5|I|行きます (いきます)|go|行く|行かない|行った|行って|行きたい
+5|III|来ます (きます)|come|来る|来ない|来た|来て|来たい
+5|I|帰ります (かえります)|return home|帰る|帰らない|帰った|帰って|帰りたい
+6|II|食べます (たべます)|eat|食べる|食べない|食べた|食べて|食べたい
+6|I|飲みます (のみます)|drink|飲む|飲まない|飲んだ|飲んで|飲みたい
+6|II|見ます (みます)|see, watch|見る|見ない|見た|見て|見たい
+6|I|聞きます (ききます)|hear, listen|聞く|聞かない|聞いた|聞いて|聞きたい
+6|I|読みます (よみます)|read|読む|読まない|読んだ|読んで|読みたい
+6|I|書きます (かきます)|write|書く|書かない|書いた|書いて|書きたい
+6|I|買います (かいます)|buy|買う|買わない|買った|買って|買いたい
+7|I|切ります (きります)|cut|切る|切らない|切った|切って|切りたい
+7|I|送ります (おくります)|send|送る|送らない|送った|送って|送りたい
+7|II|あげます|give|あげる|あげない|あげた|あげて|あげたい
+7|I|もらいます|receive|もらう|もらわない|もらった|もらって|もらいたい
+7|I|貸します (かします)|lend|貸す|貸さない|貸した|貸して|貸したい
+7|II|借ります (かります)|borrow|借りる|借りない|借りた|借りて|借りたい
+7|II|教えます (おしえます)|teach|教える|教えない|教えた|教えて|教えたい
+7|I|習います (ならいます)|learn|習う|習わない|習った|習って|習いたい
+9|I|分かります (わかります)|understand|分かる|分からない|分かった|分かって|分かりたい
+9|I|あります|exist (inanimate)|ある|ない|あった|あって|ありたい
+10|II|います|exist (animate)|いる|いない|いた|いて|いたい
+13|I|遊びます (あそびます)|play|遊ぶ|遊ばない|遊んだ|遊んで|遊びたい
+13|I|泳ぎます (およぎます)|swim|泳ぐ|泳がない|泳いだ|泳いで|泳ぎたい
+14|II|開けます (あけます)|open|開ける|開けない|開けた|開けて|開けたい
+14|II|閉めます (しめます)|close|閉める|閉めない|閉めた|閉めて|閉めたい
+14|I|待ちます (まちます)|wait|待つ|待たない|待った|待って|待ちたい
+14|I|持ちます (もちます)|hold|持つ|持たない|持った|持って|持ちたい
+14|I|話します (はなします)|speak|話す|話さない|話した|話して|話したい
+15|I|作ります (つくります)|make|作る|作らない|作った|作って|作りたい
+15|I|知ります (しります)|know|知る|知らない|知った|知って|知りたい
+15|I|住みます (すみます)|live|住む|住まない|住んだ|住んで|住みたい
+16|I|乗ります (のります)|ride|乗る|乗らない|乗った|乗って|乗りたい
+16|II|降ります (おります)|get off|降りる|降りない|降りた|降りて|降りたい
+16|I|入ります (はいります)|enter|入る|入らない|入った|入って|入りたい
+16|II|出ます (でます)|exit|出る|出ない|出た|出て|出たい
+17|II|覚えます (おぼえます)|memorize|覚える|覚えない|覚えた|覚えて|覚えたい
+17|II|忘れます (わすれます)|forget|忘れる|忘れない|忘れた|忘れて|忘れたい
+17|I|払います (はらいます)|pay|払う|払わない|払った|払って|払いたい
+18|II|できます|be able to|できる|できない|できた|できて|—
+18|I|歌います (うたいます)|sing|歌う|歌わない|歌った|歌って|歌いたい
+19|I|登ります (のぼります)|climb|登る|登らない|登った|登って|登りたい
+19|I|なります|become|なる|ならない|なった|なって|なりたい
+20|I|要ります (いります)|need|要る|要らない|要った|要って|—
+21|I|思います (おもいます)|think|思う|思わない|思った|思って|思いたい
+21|I|言います (いいます)|say|言う|言わない|言った|言って|言いたい
+22|II|着ます (きます)|wear (top)|着る|着ない|着た|着て|着たい
+23|I|歩きます (あるきます)|walk|歩く|歩かない|歩いた|歩いて|歩きたい
+24|II|くれます|give (to me)|くれる|くれない|くれた|くれて|—
+25|II|考えます (かんがえます)|think, consider|考える|考えない|考えた|考えて|考えたい
+25|I|着きます (つきます)|arrive|着く|着かない|着いた|着いて|着きたい`;
+    let N5_VERBS = parsePipe(N5_VERBS_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]]);
+
+    const N5_IADJ_RAW = `8|大きい (おおきい)|big|大きい|大きくない|大きかった|大きくなかった
+8|小さい (ちいさい)|small|小さい|小さくない|小さかった|小さくなかった
+8|新しい (あたらしい)|new|新しい|新しくない|新しかった|新しくなかった
+8|古い (ふるい)|old|古い|古くない|古かった|古くなかった
+8|いい (よい)|good (irreg.)|いい|よくない|よかった|よくなかった
+8|悪い (わるい)|bad|悪い|悪くない|悪かった|悪くなかった
+8|暑い (あつい)|hot (weather)|暑い|暑くない|暑かった|暑くなかった
+8|寒い (さむい)|cold (weather)|寒い|寒くない|寒かった|寒くなかった
+8|難しい (むずかしい)|difficult|難しい|難しくない|難しかった|難しくなかった
+8|易しい (やさしい)|easy|易しい|易しくない|易しかった|易しくなかった
+8|高い (たかい)|expensive, high|高い|高くない|高かった|高くなかった
+8|安い (やすい)|cheap|安い|安くない|安かった|安くなかった
+8|面白い (おもしろい)|interesting|面白い|面白くない|面白かった|面白くなかった
+8|おいしい|delicious|おいしい|おいしくない|おいしかった|おいしくなかった
+8|忙しい (いそがしい)|busy|忙しい|忙しくない|忙しかった|忙しくなかった
+8|楽しい (たのしい)|fun|楽しい|楽しくない|楽しかった|楽しくなかった
+12|近い (ちかい)|near|近い|近くない|近かった|近くなかった
+12|遠い (とおい)|far|遠い|遠くない|遠かった|遠くなかった
+12|速い / 早い (はやい)|fast / early|速い|速くない|速かった|速くなかった
+12|遅い (おそい)|slow, late|遅い|遅くない|遅かった|遅くなかった
+12|多い (おおい)|many|多い|多くない|多かった|多くなかった
+12|少ない (すくない)|few|少ない|少なくない|少なかった|少なくなかった
+13|ほしい|want|ほしい|ほしくない|ほしかった|ほしくなかった
+13|広い (ひろい)|wide|広い|広くない|広かった|広くなかった
+16|若い (わかい)|young|若い|若くない|若かった|若くなかった
+16|長い (ながい)|long|長い|長くない|長かった|長くなかった
+16|短い (みじかい)|short|短い|短くない|短かった|短くなかった
+16|明るい (あかるい)|bright|明るい|明るくない|明るかった|明るくなかった
+16|暗い (くらい)|dark|暗い|暗くない|暗かった|暗くなかった
+17|危ない (あぶない)|dangerous|危ない|危なくない|危なかった|危なくなかった
+19|強い (つよい)|strong|強い|強くない|強かった|強くなかった
+19|弱い (よわい)|weak|弱い|弱くない|弱かった|弱くなかった`;
+    let N5_IADJ = parsePipe(N5_IADJ_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6]]);
+
+    const N5_NAADJ_RAW = `8|ハンサム [な]|handsome|ハンサムだ|ハンサムじゃない|ハンサムだった|ハンサムじゃなかった
+8|きれい [な]|beautiful, clean|きれいだ|きれいじゃない|きれいだった|きれいじゃなかった
+8|静か [な]|quiet|静かだ|静かじゃない|静かだった|静かじゃなかった
+8|にぎやか [な]|lively|にぎやかだ|にぎやかじゃない|にぎやかだった|にぎやかじゃなかった
+8|有名 [な]|famous|有名だ|有名じゃない|有名だった|有名じゃなかった
+8|親切 [な]|kind|親切だ|親切じゃない|親切だった|親切じゃなかった
+8|元気 [な]|healthy, energetic|元気だ|元気じゃない|元気だった|元気じゃなかった
+8|暇 [な]|free (time)|暇だ|暇じゃない|暇だった|暇じゃなかった
+8|便利 [な]|convenient|便利だ|便利じゃない|便利だった|便利じゃなかった
+9|好き [な]|like|好きだ|好きじゃない|好きだった|好きじゃなかった
+9|嫌い [な]|dislike|嫌いだ|嫌いじゃない|嫌いだった|嫌いじゃなかった
+9|上手 [な]|skillful|上手だ|上手じゃない|上手だった|上手じゃなかった
+9|下手 [な]|unskillful|下手だ|下手じゃない|下手だった|下手じゃなかった
+12|簡単 [な]|easy, simple|簡単だ|簡単じゃない|簡単だった|簡単じゃなかった
+13|大変 [な]|hard, tough|大変だ|大変じゃない|大変だった|大変じゃなかった
+17|大切 [な]|important|大切だ|大切じゃない|大切だった|大切じゃなかった
+17|大丈夫 [な]|OK, all right|大丈夫だ|大丈夫じゃない|大丈夫だった|大丈夫じゃなかった
+19|無理 [な]|impossible|無理だ|無理じゃない|無理だった|無理じゃなかった
+21|不便 [な]|inconvenient|不便だ|不便じゃない|不便だった|不便じゃなかった`;
+    let N5_NAADJ = parsePipe(N5_NAADJ_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6]]);
+
+    const N5_ADV_RAW = `6|いつも|always|いつも7時に起きます。|0
+6|ときどき|sometimes|ときどき映画を見ます。|0
+6|いっしょに|together|いっしょに食べませんか。|0
+7|もう|already|もう荷物を送りましたか。|0
+7|まだ|not yet, still|まだ食べていません。|1
+8|とても|very|とても大きいです。|0
+8|あまり|not very|あまり高くないです。(Requires neg)|1
+9|よく|well, often|よく分かります。|0
+9|たくさん|many, a lot|お金がたくさんあります。|0
+9|少し (すこし)|a little|少し分かります。|0
+9|全然 (ぜんぜん)|not at all|全然分かりません。(Requires neg)|1
+12|ずっと|by far|東京はずっと大きいです。|0
+14|ゆっくり|slowly|ゆっくり話してください。|0
+14|すぐ|immediately|すぐ行きます。|0
+18|ぜひ|by all means|ぜひ遊びに来てください。|0
+18|なかなか|not easily|なかなか来ません。(With neg)|1
+19|だんだん|gradually|だんだん暖かくなります。|0
+19|一度も|never once|一度も行ったことがありません。(Requires neg)|1
+21|たぶん|probably|たぶん雨でしょう。|0
+25|もし|if (by chance)|もし1億円あったら…|0
+25|いくら|no matter how|いくら高くても買います。|0`;
+    let N5_ADV = parsePipe(N5_ADV_RAW, p => [Number(p[0]), p[1], p[2], p[3], Number(p[4])]);
+
+    let N5_PARTICLES = [
+      ["は","L1","1-10","Topic marker ('As for...')","私は学生です。(Watashi wa gakusei desu.) — I am a student."],
+      ["も","L1","1-10","Also / too (replaces は/が/を)","ミラーさんも会社員です。(Mirā-san mo kaishain desu.) — Mr. Miller is also an employee."],
+      ["の","L1","1-10","Possession / affiliation / noun connector","私の本 / 大学の先生 (Watashi no hon) — My book / university teacher."],
+      ["か","L1","1-10","Question marker / 'or' between nouns","これは本ですか。/ 月曜日か火曜日 — Is this a book? / Mon or Tue."],
+      ["に","L4","1-10","Specific time, destination, existence location, indirect object","6時に起きます / 東京に行きます / 友達に会います。"],
+      ["へ","L5","1-10","Direction of movement (pronounced 'e')","日本へ行きます。(Nihon e ikimasu.) — I am going to Japan."],
+      ["で","L5","1-10","Means/tool, place of action, occasion/event","電車で行きます / 図書館で勉強します / 札幌で祭りがあります。"],
+      ["を","L6","1-10","Direct object / space passed through (L23)","パンを食べます / 公園を散歩します / 橋を渡ります。"],
+      ["と","L5","1-10","'And' (complete list) / 'with' (person) / quote (L21)","友達と行きます / 便利だと思います。(I think it's convenient.)"],
+      ["から / まで","L4","1-10","From (start) / until (end) — time or place","9時から5時まで働きます。(I work from 9 to 5.)"],
+      ["が","L8","1-10","Subject of state/ability/like, 'but', subordinate clause subject","日本語が分かります / 雨が降っています / 高いですが、おいしいです。"],
+      ["や","L10","1-10","'And' (non-exhaustive list, often with など)","箱の中に本や鉛筆などがあります。(There are books, pencils, etc.)"],
+      ["ね / よ","L4","1-10","ね = confirmation ('right?'); よ = new info/emphasis","いい天気ですね。(Nice weather, isn't it?) / これはおいしいですよ。"],
+      ["より","L12","11-19","Comparison ('more than...')","東京は大阪より大きいです。(Tokyo is bigger than Osaka.)"],
+      ["だけ","L11","11-19","Only / just","休みは日曜日だけです。(My day off is only Sunday.)"],
+      ["でも","L21","20-25","Suggestion ('...or something') / 'even if' (L25)","コーヒーでも飲みませんか。(Shall we have coffee or something?)"],
+      ["けど","L20","20-25","Casual 'but / although' (plain style of が)","楽しかったけど、疲れた。(It was fun, but I'm tired.)"]
+    ];
+
+    let N5_COUNTERS = [
+      { cat:"gen", title:"～つ (General Objects 1–10)", sub:"Native Japanese numbers for general items. Question: いくつ", lesson:"L11", cells:[["1","一つ","ひとつ",1],["2","二つ","ふたつ",1],["3","三つ","みっつ",1],["4","四つ","よっつ",1],["5","五つ","いつつ",1],["6","六つ","むっつ",1],["7","七つ","ななつ",1],["8","八つ","やっつ",1],["9","九つ","ここのつ",1],["10","十","とお",1],["?","いくつ","いくつ",0]] },
+      { cat:"gen", title:"～人 (にん · People)", sub:"Watch 1 (ひとり) & 2 (ふたり). Question: 何人 (なんにん)", lesson:"L11", cells:[["1","一人","ひとり",1],["2","二人","ふたり",1],["3","三人","さんにん",0],["4","四人","よにん",1],["5","五人","ごにん",0],["6","六人","ろくにん",0],["7","七人","しちにん/ななにん",0],["8","八人","はちにん",0],["9","九人","きゅうにん",0],["10","十人","じゅうにん",0],["?","何人","なんにん",0]] },
+      { cat:"gen", title:"～歳 (さい · Age)", sub:"Watch 1, 8, 10 & 20 (はたち). Question: 何歳 / おいくつ", lesson:"L1", cells:[["1","一歳","いっさい",1],["2","二歳","にさい",0],["3","三歳","さんさい",0],["4","四歳","よんさい",0],["5","五歳","ごさい",0],["8","八歳","はっさい",1],["10","十歳","じゅっさい",1],["20","二十歳","はたち",1],["?","何歳","なんさい",0]] },
+      { cat:"obj", title:"～枚 (まい · Flat Objects)", sub:"Paper, stamps, shirts, plates, tickets. Regular readings.", lesson:"L11", cells:[["1","一枚","いちまい",0],["2","二枚","にまい",0],["3","三枚","さんまい",0],["4","四枚","よんまい",0],["5","五枚","ごまい",0],["6","六枚","ろくまい",0],["7","七枚","ななまい",0],["8","八枚","はちまい",0],["9","九枚","きゅうまい",0],["10","十枚","じゅうまい",0],["?","何枚","なんまい",0]] },
+      { cat:"obj", title:"～台 (だい · Machines & Vehicles)", sub:"Cars, computers, TVs, bicycles. Regular readings.", lesson:"L11", cells:[["1","一台","いちだい",0],["2","二台","にだい",0],["3","三台","さんだい",0],["4","四台","よんだい",0],["5","五台","ごだい",0],["6","六台","ろくだい",0],["7","七台","ななだい",0],["8","八台","はちだい",0],["9","九台","きゅうだい",0],["10","十台","じゅうだい",0],["?","何台","なんだい",0]] },
+      { cat:"obj", title:"～本 (ほん · Long Cylindrical Objects)", sub:"Pens, bottles, umbrellas, trees. Watch 1, 3, 6, 8, 10, 何本.", lesson:"L11", cells:[["1","一本","いっぽん",1],["2","二本","にほん",0],["3","三本","さんぼん",1],["4","四本","よんほん",0],["5","五本","ごほん",0],["6","六本","ろっぽん",1],["7","七本","ななほん",0],["8","八本","はっぽん",1],["9","九本","きゅうほん",0],["10","十本","じゅっぽん",1],["?","何本","なんぼん",1]] },
+      { cat:"obj", title:"～匹 (ひき · Small Animals)", sub:"Dogs, cats, fish, insects. Watch 1, 3, 6, 8, 10, 何匹.", lesson:"L11", cells:[["1","一匹","いっぴき",1],["2","二匹","にひき",0],["3","三匹","さんびき",1],["4","四匹","よんひき",0],["5","五匹","ごひき",0],["6","六匹","ろっぴき",1],["7","七匹","ななひき",0],["8","八匹","はっぴき",1],["9","九匹","きゅうひき",0],["10","十匹","じゅっぴき",1],["?","何匹","なんびき",1]] },
+      { cat:"place", title:"～階 (かい · Floors of a Building)", sub:"Watch 1, 3 (さんがい), 6, 8, 10, 何階.", lesson:"L3", cells:[["1","一階","いっかい",1],["2","二階","にかい",0],["3","三階","さんがい",1],["4","四階","よんかい",0],["5","五階","ごかい",0],["6","六階","ろっかい",1],["7","七階","ななかい",0],["8","八階","はっかい",1],["9","九階","きゅうかい",0],["10","十階","じゅっかい",1],["?","何階","なんがい",1]] },
+      { cat:"place", title:"～回 (かい · Number of Times)", sub:"Frequency of actions. Watch 1, 6, 8, 10.", lesson:"L11", cells:[["1","一回","いっかい",1],["2","二回","にかい",0],["3","三回","さんかい",0],["4","四回","よんかい",0],["5","五回","ごかい",0],["6","六回","ろっかい",1],["7","七回","ななかい",0],["8","八回","はっかい",1],["9","九回","きゅうかい",0],["10","十回","じゅっかい",1],["?","何回","なんかい",0]] },
+      { cat:"time", title:"～時 (じ · Hours / O'clock)", sub:"Watch 4 (よじ), 7 (しちじ), 9 (くじ).", lesson:"L4", cells:[["1","一時","いちじ",0],["2","二時","にじ",0],["3","三時","さんじ",0],["4","四時","よじ",1],["5","五時","ごじ",0],["6","六時","ろくじ",0],["7","七時","しちじ",1],["8","八時","はちじ",0],["9","九時","くじ",1],["10","十時","じゅうじ",0],["12","十二時","じゅうにじ",0],["?","何時","なんじ",0]] },
+      { cat:"time", title:"～分 (ふん · Minutes)", sub:"Watch 1, 3, 4, 6, 8, 10 (ぷん).", lesson:"L4", cells:[["1","一分","いっぷん",1],["2","二分","にふん",0],["3","三分","さんぷん",1],["4","四分","よんぷん",1],["5","五分","ごふん",0],["6","六分","ろっぷん",1],["7","七分","ななふん",0],["8","八分","はっぷん",1],["9","九分","きゅうふん",0],["10","十分","じゅっぷん",1],["30","三十分","さんじゅっぷん",1],["?","何分","なんぷん",1]] },
+      { cat:"time", title:"Duration (Hours, Weeks, Months, Years)", sub:"時間 (hours), 週間 (weeks), か月 (months), 年 (years).", lesson:"L11", cells:[["1 hr","一時間","いちじかん",0],["4 hrs","四時間","よじかん",1],["1 wk","一週間","いっしゅうかん",1],["1 mo","一か月","いっかげつ",1],["6 mos","六か月","ろっかげつ",1],["1 yr","一年","いちねん",0],["4 yrs","四年","よねん",1],["?","どのくらい","どのくらい",0]] },
+      { cat:"time", title:"Days of the Month (1st–10th, 14th, 20th, 24th)", sub:"Days 1–10 use special native Japanese readings.", lesson:"L5", cells:[["1st","一日","ついたち",1],["2nd","二日","ふつか",1],["3rd","三日","みっか",1],["4th","四日","よっか",1],["5th","五日","いつか",1],["6th","六日","むいか",1],["7th","七日","なのか",1],["8th","八日","ようか",1],["9th","九日","ここのか",1],["10th","十日","とおか",1],["14th","十四日","じゅうよっか",1],["20th","二十日","はつか",1],["24th","二十四日","にじゅうよっか",1],["?","何日","なんにち",0]] },
+      { cat:"time", title:"Months of the Year (一月–十二月)", sub:"Watch April (しがつ), July (しちがつ), September (くがつ).", lesson:"L5", cells:[["Jan","一月","いちがつ",0],["Feb","二月","にがつ",0],["Mar","三月","さんがつ",0],["Apr","四月","しがつ",1],["May","五月","ごがつ",0],["Jun","六月","ろくがつ",0],["Jul","七月","しちがつ",1],["Aug","八月","はちがつ",0],["Sep","九月","くがつ",1],["Oct","十月","じゅうがつ",0],["Nov","十一月","じゅういちがつ",0],["Dec","十二月","じゅうにがつ",0]] }
+    ];
+
+    const N5_GRAMMAR_RAW = `1|Introductions & Noun Sentences|N1はN2です / じゃありません / ですか|Basic identity sentences, questions with か, も (also), の (affiliation).|私はマイク・ミラーです。(I am Mike Miller.)
+2|Demonstratives (これ・それ・あれ)|これ/それ/あれはNです · この/その/あのN|Pointing to objects near speaker (こ), listener (そ), or far from both (あ).|これは辞書です。この本は私のです。
+3|Locations (ここ・そこ・あそこ)|ここは[Place]です · [Place]は[Location]です|Asking where places are and stating prices (いくらですか).|トイレはあそこです。この靴は3,000円です。
+4|Time & Basic Verbs (ます形)|今～時～分です · Vます/ません/ました/ませんでした|Telling time, days of the week, and basic present/past polite verbs.|毎朝6時に起きます。昨日勉強しました。
+5|Going, Coming & Returning|Placeへ 行きます/来ます/帰ります · Meansで|Expressing movement, transportation (で), companion (と), and dates.|電車で東京へ行きます。友達と帰ります。
+6|Transitive Verbs & Invitations|NをVます · PlaceでVます · Vませんか / Vましょう|Direct object を, action location で, polite invitations and 'Let's'.|図書館で本を読みます。一緒に食べませんか。
+7|Tools, Giving & Receiving|ToolでVます · Personにあげます / にもらいます|Using tools/languages (で), giving (あげます), receiving (もらいます), もう/まだ.|はしで食べます。友達に花をもらいました。
+8|い-Adjectives & な-Adjectives|Nは[い-Adj]です / [な-Adj]です|Present positive & negative adjectives, modifying nouns, とても/あまり.|東京は大きいです。奈良は静かな町です。
+9|Likes, Ability & Reasons (から)|Nが 好き/上手/分かります/あります · ～から|Using が with preference/ability/possession, adverbs of degree, and から (because).|日本語が少し分かります。時間がないから、行きません。
+10|Existence (います・あります)|Placeに Nが います/あります|Animate (います) vs. inanimate (あります) existence and position words.|部屋に猫がいます。机の上に本があります。
+11|Counters & Duration|Number + Counter · Duration + Vます · だけ|Counting objects/people, duration without に, frequency (1週間に2回).|りんごを四つ買いました。日本に1年います。
+12|Past Adjectives & Comparisons|Adj Past (～かった/～だった) · AはBより～ · 一番|Past tense of adjectives/nouns, comparing two items (より/どちら), superlative (一番).|昨日は暑かったです。東京は大阪より大きいです。
+13|Desires (ほしい・～たい) & Purpose|Nがほしいです · V-stemたいです · PlaceへV-stemに行きます|Wanting objects (ほしい), wanting to do actions (～たい), going for a purpose.|カメラがほしいです。日本へ勉強しに行きます。
+14|て-Form, Requests & Progressive|Vてください · Vています · Vましょうか|Making polite requests, ongoing actions (～ている), offering help (～ましょうか).|ゆっくり話してください。今雨が降っています。
+15|Permission, Prohibition & States|Vてもいいです · Vてはいけません · Vています (state)|Asking permission, stating rules, and resultant states (結婚しています/住んでいます).|写真を撮ってもいいですか。ここに座ってはいけません。
+16|Joining Actions & Descriptions|V1て、V2て · V1てから、V2 · Adj-て|Chaining multiple actions in sequence, 'after doing V1', joining adjectives.|朝起きて、ご飯を食べて、学校へ行きます。
+17|ない-Form, Prohibition & Obligation|Vないでください · Vなければなりません · Vなくてもいいです|Negative requests ('please don't'), 'must do', and 'don't have to'.|ここで写真を撮らないでください。明日来なくてもいいです。
+18|Dictionary Form, Ability & Habits|V-dictことができます · 趣味はV-dictことです · V-dict前に|Expressing ability (～ことができる), hobbies, and 'before doing' (前に).|漢字を読むことができます。寝る前に本を読みます。
+19|た-Form, Experience & Listing|Vたことがあります · Vたり、Vたりします · ～なります|Past experiences ('have done'), listing representative actions, becoming (なる).|富士山に登ったことがあります。暖かくなりました。
+20|Polite Style vs. Plain Style|Plain verbs/adjectives/nouns · Casual questions & ～てる|Converting polite to plain style for casual speech and embedded clauses.|明日暇？うん、暇だよ。ビール飲む？
+21|Opinions, Quotes & Probability|Plainと思います · Plainと言います · Plainでしょう|Stating opinions, direct/indirect quotes, probability/confirmation, events (で).|電車は便利だと思います。明日雨が降るでしょう。
+22|Modifying Nouns with Sentences|Plain-clause + Noun (subject uses が) · V-dict時間/約束|Relative clauses in Japanese placed directly before the modified noun.|私が図書館から借りた本をなくしました。
+23|Time Clauses (とき) & Automatic (と)|Clause + とき · V-dict/ない と · Motion を|Using とき (before vs. after), inevitable results (と), motion verbs with を.|ボタンを押すと、お釣りが出ます。橋を渡ります。
+24|Giving & Receiving Favors|Vてあげます / Vてもらいます / Vてくれます|Expressing goodwill and gratitude for favors; emphasizing doer with が.|先生は答えを説明してくれました。母に作ってもらいました。
+25|Conditionals (～たら & ～ても)|Plain-past + ら (if/when) · Vて/くても/でも (even if)|Hypothetical 'if', certain future 'when', concessive 'even if', もし & いくら.|1億円あったら、仕事を辞めます。いくら高くても買います。`;
+    let N5_GRAMMAR = parsePipe(N5_GRAMMAR_RAW, p => ({ l: Number(p[0]), title: p[1], formula: p[2], note: p[3], ex: p[4] }));
+
+    // =========================================================================
+    // 3. COMPACT DATASETS — JLPT N4 (LESSONS 26–50)
+    // =========================================================================
+    let N4_UNIT_TITLES = [
+      "Unit 21: Exams, Questions & Study", "Unit 22: Society, Culture & Rules", "Unit 23: Travel, Motion & Transit",
+      "Unit 24: Communication & Information", "Unit 25: Work, Industry & Economy", "Unit 26: Nature, Weather & Environment",
+      "Unit 27: Feelings, Mind & Health", "Unit 28: Actions, Change & Process", "Unit 29: Places, Living & Facilities",
+      "Unit 30: Qualities, Order & Concepts"
+    ];
+
+    const N4_KANJI_RAW = `21|試|13|Test, try|こころみる, ためす|シ|試験 (しけん);試合 (しあい)
+21|験|18|Verify, exam|—|ケン|試験 (しけん);経験 (けいけん)
+21|質|15|Quality, ask|—|シツ|質問 (しつもん);品質 (ひんしつ)
+21|問|11|Question, ask|とう|モン|質問 (しつもん);問題 (もんだい)
+21|題|18|Topic, subject|—|ダイ|問題 (もんだい);宿題 (しゅくだい)
+21|文|4|Sentence, writing|ふみ|ブン, モン|作文 (さくぶん);文化 (ぶんか)
+21|研|9|Sharpen, study|とぐ|ケン|研究 (けんきゅう)
+21|究|7|Research|きわめる|キュウ|研究 (けんきゅう)
+21|答|12|Answer|こたえる|トウ|答え (こたえ);答える (こたえる)
+21|合|6|Fit, match|あう|ゴウ, ガッ|合格 (ごうかく);試合 (しあい)
+22|世|5|World, era|よ|セイ, セ|世界 (せかい);世話 (せわ)
+22|界|9|World, boundary|—|カイ|世界 (せかい)
+22|市|5|City, market|いち|シ|市役所 (しやくしょ);市民 (しみん)
+22|民|5|People, citizen|たみ|ミン|市民 (しみん);国民 (こくみん)
+22|政|9|Politics|まつりごと|セイ|政治 (せいじ)
+22|治|8|Govern, heal|なおる, おさめる|ジ, チ|政治 (せいじ);治る (なおる)
+22|法|8|Law, method|—|ホウ|法律 (ほうりつ);方法 (ほうほう)
+22|化|4|Change, -ize|ばける|カ, ケ|文化 (ぶんか);化学 (かがく)
+22|歴|14|Curriculum, pass|—|レキ|歴史 (れきし)
+22|史|5|History|—|シ|歴史 (れきし)
+23|発|9|Departure, emit|—|ハツ, ホツ|出発 (しゅっぱつ);発明 (はつめい)
+23|到|8|Arrive, reach|いたる|トウ|到着 (とうちゃく)
+23|通|10|Pass, commute|とおる, かよう|ツウ|交通 (こうつう);通う (かよう)
+23|交|6|Mix, intersect|まじる|コウ|交通 (こうつう);交差点 (こうさてん)
+23|急|9|Hurry, sudden|いそぐ|キュウ|急ぐ (いそぐ);急行 (きゅうこう)
+23|飛|9|Fly|とぶ|ヒ|飛ぶ (とぶ);飛行機 (ひこうき)
+23|機|16|Machine, chance|はた|キ|飛行機 (ひこうき);機会 (きかい)
+23|港|12|Harbor, port|みなと|コウ|空港 (くうこう);港 (みなと)
+23|走|7|Run|はしる|ソウ|走る (はしる);競走 (きょうそう)
+23|渡|12|Cross, hand over|わたる, わたす|ト|渡る (わたる);渡す (わたす)
+24|連|10|Connect, take|つれる|レン|連絡 (れんらく);連れて行く (つれていく)
+24|絡|12|Entwine, contact|からむ|ラク|連絡 (れんらく)
+24|説|14|Explain, theory|とく|セツ|説明 (せつめい);小説 (しょうせつ)
+24|案|10|Plan, guide|—|アン|案内 (あんない);提案 (ていあん)
+24|紹|11|Introduce|—|ショウ|紹介 (しょうかい)
+24|介|4|Mediate|—|カイ|紹介 (しょうかい)
+24|情|11|Feeling, info|なさけ|ジョウ|情報 (じょうほう)
+24|報|12|Report, news|むくいる|ホウ|情報 (じょうほう);予報 (よほう)
+24|予|4|Beforehand|あらかじめ|ヨ|予約 (よやく);予習 (よしゅう)
+24|約|9|Promise, approx.|—|ヤク|約束 (やくそく);予約 (よやく)
+25|工|3|Craft, industry|—|コウ, ク|工場 (こうじょう);工業 (こうぎょう)
+25|業|13|Business, work|わざ|ギョウ|工業 (こうぎょう);残業 (ざんぎょう)
+25|産|11|Produce, birth|うむ|サン|生産 (せいさん);お土産 (おみやげ)
+25|製|14|Manufacture|—|セイ|製品 (せいひん)
+25|品|9|Goods, article|しな|ヒン|製品 (せいひん);商品 (しょうひん)
+25|商|11|Trade, merchant|あきなう|ショウ|商品 (しょうひん)
+25|経|11|Manage, pass|へる|ケイ|経済 (けいざい);経験 (けいけん)
+25|済|11|Settle, finish|すむ|サイ|経済 (けいざい)
+25|輸|16|Transport|—|ユ|輸出 (ゆしゅつ);輸入 (ゆにゅう)
+25|務|11|Duty, task|つとめる|ム|事務所 (じむしょ);公務員 (こうむいん)
+26|空|8|Sky, empty|そら, あく|クウ|空気 (くうき);空港 (くうこう)
+26|風|9|Wind, style|かぜ|フウ|風 (かぜ);台風 (たいふう)
+26|台|5|Stand, counter|—|ダイ, タイ|台風 (たいふう);一台 (いちだい)
+26|震|15|Shake, quake|ふるえる|シン|地震 (じしん)
+26|森|12|Forest|もり|シン|森 (もり);森林 (しんりん)
+26|林|8|Woods, grove|はやし|リン|林 (はやし);森林 (しんりん)
+26|然|12|Sort of thing|—|ゼン, ネン|自然 (しぜん);全然 (ぜんぜん)
+26|景|12|Scenery, view|—|ケイ|景色 (けしき)
+26|色|6|Color|いろ|ショク, シキ|色 (いろ);景色 (けしき)
+26|光|6|Light, shine|ひかる, ひかり|コウ|光 (ひかり);観光 (かんこう)
+27|心|4|Heart, mind|こころ|シン|安心 (あんしん);心配 (しんぱい)
+27|配|10|Distribute|くばる|ハイ|心配 (しんぱい);配達 (はいたつ)
+27|感|13|Feel, emotion|—|カン|感想 (かんそう);感謝 (かんしゃ)
+27|想|13|Concept, think|—|ソウ|感想 (かんそう)
+27|笑|10|Laugh, smile|わらう, えむ|ショウ|笑う (わらう);笑顔 (えがお)
+27|泣|8|Cry, weep|なく|キュウ|泣く (なく)
+27|怒|9|Angry|おこる|ド|怒る (おこる)
+27|健|11|Healthy|すこやか|ケン|健康 (けんこう)
+27|康|11|Ease, health|—|コウ|健康 (けんこう)
+27|薬|16|Medicine|くすり|ヤク|薬 (くすり);薬局 (やっきょく)
+28|始|8|Begin, start|はじめる, はじまる|シ|始める (はじめる);開始 (かいし)
+28|続|13|Continue|つづく, つづける|ゾク|続ける (つづける)
+28|決|7|Decide|きめる, きまる|ケツ|決める (きめる);決定 (けってい)
+28|変|9|Change, strange|かわる, かえる|ヘン|変える (かえる);変 (へん)
+28|増|14|Increase|ふえる, ふやす|ゾウ|増える (ふえる);増加 (ぞうか)
+28|減|12|Decrease|へる, へらす|ゲン|減る (へる);減少 (げんしょう)
+28|集|12|Gather, collect|あつまる, あつめる|シュウ|集める (あつめる)
+28|別|7|Separate, another|わかれる|ベツ|別れる (わかれる);特別 (とくべつ)
+28|選|15|Choose, elect|えらぶ|セン|選ぶ (えらぶ);選手 (せんしゅ)
+28|届|8|Deliver, reach|とどく, とどける|—|届く (とどく);届ける (とどける)
+29|場|12|Place, venue|ば|ジョウ|場所 (ばしょ);工場 (こうじょう)
+29|所|8|Place, spot|ところ|ショ|場所 (ばしょ);住所 (じゅうしょ)
+29|園|13|Park, garden|その|エン|公園 (こうえん);動物園 (どうぶつえん)
+29|神|9|God, spirit|かみ|シン, ジン|神社 (じんじゃ);神様 (かみさま)
+29|寺|6|Buddhist temple|てら|ジ|お寺 (おてら)
+29|美|9|Beauty|うつくしい|ビ|美術館 (びじゅつかん);美しい (うつくしい)
+29|術|11|Art, technique|—|ジュツ|美術館 (びじゅつかん);技術 (ぎじゅつ)
+29|駐|15|Stop-over, park|—|チュウ|駐車場 (ちゅうしゃじょう)
+29|留|10|Stay, detain|とめる|リュウ, ル|留守 (るす);留学 (りゅうがく)
+29|守|6|Protect, obey|まもる|シュ, ス|守る (まもる);留守 (るす)
+30|順|12|Order, obey|—|ジュン|順番 (じゅんばん)
+30|番|12|Turn, number|—|バン|順番 (じゅんばん);番号 (ばんごう)
+30|号|5|Number, item|—|ゴウ|番号 (ばんごう);信号 (しんごう)
+30|必|5|Certain, must|かならず|ヒツ|必要 (ひつよう);必ず (かならず)
+30|要|9|Need, essential|いる|ヨウ|必要 (ひつよう);重要 (じゅうよう)
+30|特|10|Special|—|トク|特別 (とくべつ);特急 (とっきゅう)
+30|無|12|Nothing, none|ない|ム, ブ|無料 (むりょう);無理 (むり)
+30|全|6|Whole, all|すべて|ゼン|安全 (あんぜん);全部 (ぜんぶ)
+30|正|5|Correct, right|ただしい|セイ, ショウ|正しい (ただしい);正月 (しょうがつ)
+30|由|5|Reason, freedom|よし|ユ, ユウ|自由 (じゆう);理由 (りゆう)`;
+
+    let N4_KANJI = parsePipe(N4_KANJI_RAW, (p, idx) => ({
+      unitId: Number(p[0]), unitTitle: N4_UNIT_TITLES[Number(p[0]) - 21],
+      k: p[1], s: Number(p[2]), m: p[3], kun: p[4], on: p[5], v: p[6].split(";"), idx
+    }));
+
+    const N4_VOCAB_RAW = `26|探します|さがします|sagashimasu|look for|Verb
+26|遅れます|おくれます|okuremasu|be late|Verb
+26|間に合います|まにあいます|maniaimasu|be in time|Verb
+26|参加します|さんかします|sankashimasu|attend, join|Verb
+26|連絡します|れんらくします|renrakushimasu|contact|Verb
+27|飼います|かいます|kaimasu|keep (a pet)|Verb
+27|走ります|はしります|hashirimasu|run|Verb
+27|見えます|みえます|miemasu|be visible|Verb
+27|聞こえます|きこえます|kikoemasu|be audible|Verb
+28|踊ります|おどります|odorimasu|dance|Verb
+28|選びます|えらびます|erabimasu|choose|Verb
+28|通います|かよいます|kayoimasu|commute|Verb
+28|優しい|やさしい|yasashii|gentle, kind|Adjective
+28|まじめ|まじめ|majime|serious|Adjective
+29|開きます|あきます|akimasu|open (intrans.)|Verb
+29|閉まります|しまります|shimarimasu|close (intrans.)|Verb
+29|壊れます|こわれます|kowaremasu|break (intrans.)|Verb
+30|貼ります|はります|harimasu|paste, post|Verb
+30|片付けます|かたづけます|katazukemasu|tidy up|Verb
+30|決めます|きめます|kimemasu|decide|Verb
+31|続けます|つづけます|tsuzukemasu|continue|Verb
+31|見つけます|みつけます|mitsukemasu|find|Verb
+31|受けます|うけます|ukemasu|take (exam)|Verb
+32|合格します|ごうかくします|goukakushimasu|pass (exam)|Verb
+32|失敗します|しっぱいします|shippaishimasu|fail|Verb
+32|晴れます|はれます|haremasu|clear up|Verb
+33|逃げます|にげます|nigemasu|run away|Verb
+33|守ります|まもります|mamorimasu|obey, protect|Verb
+33|伝えます|つたえます|tsutaemasu|convey (message)|Verb
+34|磨きます|みがきます|migakimasu|brush, polish|Verb
+34|組み立てます|くみたてます|kumitatemasu|assemble|Verb
+35|咲きます|さきます|sakimasu|bloom|Verb
+35|変わります|かわります|kawarimasu|change (intrans.)|Verb
+35|治ります|なおります|naorimasu|heal, be cured|Verb
+36|届きます|とどきます|todokimasu|be delivered|Verb
+36|貯金します|ちょきんします|chokinshimasu|save money|Verb
+36|慣れます|なれます|naremasu|get used to|Verb
+37|褒めます|ほめます|homemasu|praise|Verb
+37|叱ります|しかります|shikarimasu|scold|Verb
+37|誘います|さそいます|sasoimasu|invite|Verb
+37|発明します|はつめいします|hatsumeishimasu|invent|Verb
+38|育てます|そだてます|sodatemasu|raise, bring up|Verb
+38|運びます|はこびます|hakobimasu|carry|Verb
+39|答えます|こたえます|kotaemasu|answer|Verb
+39|複雑|ふくざつ|fukuzatsu|complicated|Adjective
+40|数えます|かぞえます|kazoemasu|count|Verb
+40|確かめます|たしかめます|tashikamemasu|confirm|Verb
+41|いただきます|いただきます|itadakimasu|receive (humble)|Verb
+41|くださいます|くださいます|kudasaimasu|give to me (hon.)|Verb
+42|包みます|つつみます|tsutsumimasu|wrap|Verb
+42|沸かします|わかします|wakashimasu|boil (water)|Verb
+43|増えます|ふえます|fuemasu|increase|Verb
+43|減ります|へります|herimasu|decrease|Verb
+44|泣きます|なきます|nakimasu|cry|Verb
+44|笑います|わらいます|waraimasu|laugh, smile|Verb
+45|謝ります|あやまります|ayamarimasu|apologize|Verb
+45|信じます|しんじます|shinjimasu|believe, trust|Verb
+46|焼きます|やきます|yakimasu|bake, grill|Verb
+46|渡します|わたします|watashimasu|hand over|Verb
+47|集まります|あつまります|atsumarimasu|gather|Verb
+47|別れます|わかれます|wakaremasu|part, separate|Verb
+48|届けます|とどけます|todokemasu|deliver|Verb
+48|楽しみます|たのしみます|tanoshimimasu|enjoy|Verb
+49|勤めます|つとめます|tsutomemasu|work for|Verb
+49|いらっしゃいます|いらっしゃいます|irasshaimasu|be/go/come (hon.)|Verb
+50|参ります|まいります|mairimasu|go/come (humble)|Verb
+50|おります|おります|orimasu|be (humble)|Verb`;
+    let N4_VOCAB = parsePipe(N4_VOCAB_RAW, p => ({ l: Number(p[0]), w: p[1], r: p[2], ro: p[3], m: p[4], c: p[5] }));
+
+    let N4_JUKUGO_THEMES = [
+      { id: 1, title: "1. Exams, Study & Research", items: [["試験","しけん","Exam","試+験",0],["試合","しあい","Match, game","試+合",0],["質問","しつもん","Question","質+問",0],["問題","もんだい","Problem","問+題",0],["宿題","しゅくだい","Homework","宿+題",0],["作文","さくぶん","Essay","作+文",0],["研究","けんきゅう","Research","研+究",0],["合格","ごうかく","Pass exam","合+格",0],["失敗","しっぱい","Failure","失+敗",0],["成功","せいこう","Success","成+功",0]] },
+      { id: 2, title: "2. Society, Politics & Culture", items: [["世界","せかい","World","世+界",0],["市民","しみん","Citizen","市+民",0],["国民","こくみん","Nation","国+民",0],["政治","せいじ","Politics","政+治",0],["法律","ほうりつ","Law","法+律",0],["文化","ぶんか","Culture","文+化",0],["歴史","れきし","History","歴+史",0],["自由","じゆう","Freedom","自+由",0],["平和","へいわ","Peace","平+和",0]] },
+      { id: 3, title: "3. Work, Economy & Industry", items: [["工場","こうじょう","Factory","工+場",0],["工業","こうぎょう","Industry","工+業",0],["生産","せいさん","Production","生+産",0],["製品","せいひん","Product","製+品",0],["商品","しょうひん","Goods","商+品",0],["経済","けいざい","Economy","経+済",0],["経験","けいけん","Experience","経+験",0],["輸出","ゆしゅつ","Export","輸+出",0],["輸入","ゆにゅう","Import","輸+入",0],["残業","ざんぎょう","Overtime","残+業",0]] },
+      { id: 4, title: "4. Travel, Transit & Safety", items: [["出発","しゅっぱつ","Departure","出+発",0],["到着","とうちゃく","Arrival","到+着",0],["交通","こうつう","Traffic","交+通",0],["交差点","こうさてん","Intersection","交+差+点",0],["急行","きゅうこう","Express train","急+行",0],["飛行機","ひこうき","Airplane","飛+行+機",0],["空港","くうこう","Airport","空+港",0],["駐車場","ちゅうしゃじょう","Parking lot","駐+車+場",0],["安全","あんぜん","Safety","安+全",0]] },
+      { id: 5, title: "5. Communication & Plans", items: [["連絡","れんらく","Contact","連+絡",0],["説明","せつめい","Explanation","説+明",0],["案内","あんない","Guidance","案+内",0],["紹介","しょうかい","Introduction","紹+介",0],["情報","じょうほう","Information","情+報",0],["予報","よほう","Forecast","予+報",0],["約束","やくそく","Promise","約+束",0],["予約","よやく","Reservation","予+約",0]] },
+      { id: 6, title: "6. Feelings, Mind & Health", items: [["安心","あんしん","Relief","安+心",0],["心配","しんぱい","Worry","心+配",0],["感想","かんそう","Impressions","感+想",0],["感謝","かんしゃ","Gratitude","感+謝",0],["笑顔","えがお","Smiling face","笑+顔",0],["健康","けんこう","Health","健+康",0],["入院","にゅういん","Hospitalization","入+院",0],["退院","たいいん","Leave hospital","退+院",0]] },
+      { id: 7, title: "7. Nature, Places & Living", items: [["空気","くうき","Air","空+気",0],["台風","たいふう","Typhoon","台+風",0],["地震","じしん","Earthquake","地+震",0],["森林","しんりん","Forests","森+林",0],["自然","しぜん","Nature","自+然",0],["景色","けしき","Scenery","景+色",0],["神社","じんじゃ","Shinto shrine","神+社",0],["美術館","びじゅつかん","Art museum","美+術+館",0],["場所","ばしょ","Place","場+所",0],["留守","るす","Absence","留+守",0]] },
+      { id: 8, title: "8. Actions, Order & Attributes", items: [["順番","じゅんばん","Order, turn","順+番",0],["番号","ばんごう","Number","番+号",0],["開始","かいし","Start","開+始",0],["増加","ぞうか","Increase","増+加",0],["減少","げんしょう","Decrease","減+少",0],["決定","けってい","Decision","決+定",0],["必要","ひつよう","Necessary","必+要",0],["重要","じゅうよう","Important","重+要",0],["特別","とくべつ","Special","特+別",0],["無料","むりょう","Free","無+料",0]] }
+    ];
+
+    const N4_VERBS_RAW = `26|I|探します (さがします)|look for|探せる|探そう|探される|探させる|探せば
+26|II|遅れます (おくれます)|be late|遅れられる|遅れよう|遅れられる|遅れさせる|遅れれば
+26|III|参加します (さんか〜)|join, attend|参加できる|参加しよう|参加される|参加させる|参加すれば
+26|III|連絡します (れんらく〜)|contact|連絡できる|連絡しよう|連絡される|連絡させる|連絡すれば
+27|I|飼います (かいます)|keep (pet)|飼える|飼おう|飼われる|飼わせる|飼えば
+27|I|走ります (はしります)|run|走れる|走ろう|走られる|走らせる|走れば
+28|I|選びます (えらびます)|choose|選べる|選ぼう|選ばれる|選ばせる|選べば
+28|I|通います (かよいます)|commute|通える|通おう|通われる|通わせる|通えば
+30|II|片付けます (かたづけます)|tidy up|片付けられる|片付けよう|片付けられる|片付けさせる|片付ければ
+30|II|決めます (きめます)|decide|決められる|決めよう|決められる|決めさせる|決めれば
+31|II|続けます (つづけます)|continue|続けられる|続けよう|続けられる|続けさせる|続ければ
+31|II|見つけます (みつけます)|find|見つけられる|見つけよう|見つけられる|見つけさせる|見つければ
+32|III|合格します (ごうかく〜)|pass exam|合格できる|合格しよう|—|合格させる|合格すれば
+33|I|守ります (まもります)|protect, obey|守れる|守ろう|守られる|守らせる|守れば
+33|II|伝えます (つたえます)|convey|伝えられる|伝えよう|伝えられる|伝えさせる|伝えれば
+36|III|貯金します (ちょきん〜)|save money|貯金できる|貯金しよう|—|貯金させる|貯金すれば
+37|II|褒めます (ほめます)|praise|褒められる|褒めよう|褒められる|褒めさせる|褒めれば
+37|I|叱ります (しかります)|scold|叱れる|叱ろう|叱られる|叱らせる|叱れば
+37|I|誘います (さそいます)|invite|誘える|誘おう|誘われる|誘わせる|誘えば
+38|II|育てます (そだてます)|raise|育てられる|育てよう|育てられる|育てさせる|育てれば
+39|II|答えます (こたえます)|answer|答えられる|答えよう|答えられる|答えさせる|答えれば
+40|II|確かめます (たしかめます)|confirm|確かめられる|確かめよう|確かめられる|確かめさせる|確かめれば
+42|I|包みます (つつみます)|wrap|包める|包もう|包まれる|包ませる|包めば
+44|I|笑います (わらいます)|laugh, smile|笑える|笑おう|笑われる|笑わせる|笑えば
+45|I|謝ります (あやまります)|apologize|謝れる|謝ろう|謝られる|謝らせる|謝れば
+45|II|信じます (しんじます)|believe|信じられる|信じよう|信じられる|信じさせる|信じれば
+46|I|渡します (わたします)|hand over|渡せる|渡そう|渡される|渡させる|渡せば
+48|II|届けます (とどけます)|deliver|届けられる|届けよう|届けられる|届けさせる|届ければ`;
+    let N4_VERBS = parsePipe(N4_VERBS_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]]);
+
+    const N4_IADJ_RAW = `28|優しい (やさしい)|gentle, kind|優しくない|優しかった|優しければ|優しそう
+28|偉い (えらい)|great, admirable|偉くない|偉かった|偉ければ|偉そう
+32|おかしい|strange, funny|おかしくない|おかしかった|おかしければ|おかしそう
+32|うるさい|noisy|うるさくない|うるさかった|うるさければ|うるさそう
+34|細い (ほそい)|thin, slender|細くない|細かった|細ければ|細そう
+34|太い (ふとい)|thick, fat|太くない|太かった|太ければ|太そう
+35|正しい (ただしい)|correct|正しくない|正しかった|正しければ|正しそう
+35|珍しい (めずらしい)|rare|珍しくない|珍しかった|珍しければ|珍しそう
+36|硬い (かたい)|hard, solid|硬くない|硬かった|硬ければ|硬そう
+36|柔らかい (やわらかい)|soft|柔らかくない|柔らかかった|柔らかければ|柔らかそう
+39|恥ずかしい (はずかしい)|embarrassed|恥ずかしくない|恥ずかしかった|恥ずかしければ|恥ずかしそう
+42|厚い (あつい)|thick (book)|厚くない|厚かった|厚ければ|厚そう
+42|薄い (うすい)|thin, weak|薄くない|薄かった|薄ければ|薄そう
+44|細かい (こまかい)|detailed, small|細かくない|細かかった|細かければ|細かそう
+47|怖い (こわい)|scary|怖くない|怖かった|怖ければ|怖そう
+48|厳しい (きびしい)|strict|厳しくない|厳しかった|厳しければ|厳しそう`;
+    let N4_IADJ = parsePipe(N4_IADJ_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6]]);
+
+    const N4_NAADJ_RAW = `28|まじめ [な]|serious|まじめじゃない|まじめだった|まじめなら|まじめなので
+28|熱心 [な]|enthusiastic|熱心じゃない|熱心だった|熱心なら|熱心なので
+33|だめ [な]|no good|だめじゃない|だめだった|だめなら|だめなので
+39|複雑 [な]|complicated|複雑じゃない|複雑だった|複雑なら|複雑なので
+40|必要 [な]|necessary|必要じゃない|必要だった|必要なら|必要なので
+43|丈夫 [な]|strong, durable|丈夫じゃない|丈夫だった|丈夫なら|丈夫なので
+43|変 [な]|strange|変じゃない|変だった|変なら|変なので
+43|幸せ [な]|happy|幸せじゃない|幸せだった|幸せなら|幸せなので
+44|安全 [な]|safe|安全じゃない|安全だった|安全なら|安全なので
+44|丁寧 [な]|polite, careful|丁寧じゃない|丁寧だった|丁寧なら|丁寧なので
+48|自由 [な]|free|自由じゃない|自由だった|自由なら|自由なので`;
+    let N4_NAADJ = parsePipe(N4_NAADJ_RAW, p => [Number(p[0]), p[1], p[2], p[3], p[4], p[5], p[6]]);
+
+    const N4_ADV_RAW = `26|直接 (ちょくせつ)|directly|先生に直接聞きました。|0
+27|はっきり|clearly|はっきり見えます。|0
+28|しばらく|for a while|しばらくお待ちください。|0
+32|きっと|surely|きっと合格しますよ。|0
+36|なるべく|as much as possible|なるべく毎日運動します。|0
+36|やっと|at last, finally|やっと乗れるようになりました。|0
+36|かなり|fairly, quite|かなり上手になりました。|0
+36|必ず (かならず)|without fail|必ず連絡してください。|0
+36|絶対に (ぜったいに)|never, absolutely|絶対に忘れません。(Often neg)|1
+40|特に (とくに)|especially|特にすしが好きです。|0
+43|今にも|at any moment|今にも雨が降りそうです。|0
+46|ちょうど|just, exactly|ちょうど今着いたところです。|0
+47|どうも|somehow, it seems|どうも風邪を引いたようです。|0
+49|たまに|occasionally|たまにテニスをします。|0`;
+    let N4_ADV = parsePipe(N4_ADV_RAW, p => [Number(p[0]), p[1], p[2], p[3], Number(p[4])]);
+
+    let N4_PARTICLES = [
+      ["しか","L27","Only (always paired with a NEGATIVE verb)","ローマ字しか書けません。(I can only write Romaji.)"],
+      ["ながら","L28","While doing V1, do V2 (V1-stem + ながら)","音楽を聞きながら、勉強します。(I study while listening to music.)"],
+      ["し","L28","Listing multiple reasons/qualities ('and moreover...')","この店は安いし、おいしいし、便利です。"],
+      ["ば","L35","Provisional conditional ('If A, then B')","春になれば、桜が咲きます。(If spring comes, cherry blossoms bloom.)"],
+      ["なら","L35","Topic-based conditional ('If it's about X...')","東京へ行くなら、新幹線が便利です。"],
+      ["ように","L36","'So that / in order to' (with non-volitional/potential verbs)","忘れないように、メモします。(I'll take notes so I don't forget.)"],
+      ["によって","L37","Passive agent ('created/invented by...')","電話はベルによって発明されました。"],
+      ["の","L38","Nominalizer (turns a plain verb into a noun)","絵を描くのが好きです。(I like drawing pictures.)"],
+      ["ので","L39","Polite/objective 'because' (な-Adj/N + なので)","用事があるので、お先に失礼します。"],
+      ["かどうか","L40","'Whether or not' (embedded yes/no question)","間違いがないかどうか、確かめてください。"],
+      ["ために","L42","'In order to / for the sake of' (volitional purpose)","家を買うために、貯金しています。"],
+      ["のに","L45","'Even though / despite' (unexpected or frustrating result)","約束したのに、彼は来ませんでした。"],
+      ["ばかり","L46","'Just finished doing' (V-た + ばかり)","さっき昼ご飯を食べたばかりです。"],
+      ["はず","L46","Logical expectation ('should be / supposed to be')","ミラーさんはもうすぐ来るはずです。"]
+    ];
+
+    let N4_COUNTERS = [
+      { cat:"items", title:"～冊 (さつ · Books & Bound Items)", sub:"Books, magazines, notebooks. Watch 1, 8, 10.", lesson:"N4 Core", cells:[["1","一冊","いっさつ",1],["2","二冊","にさつ",0],["3","三冊","さんさつ",0],["4","四冊","よんさつ",0],["5","五冊","ごさつ",0],["6","六冊","ろくさつ",0],["7","七冊","ななさつ",0],["8","八冊","はっさつ",1],["9","九冊","きゅうさつ",0],["10","十冊","じゅっさつ",1],["?","何冊","なんさつ",0]] },
+      { cat:"items", title:"～杯 (はい · Cups, Glasses & Bowls)", sub:"Coffee, tea, beer, bowls of rice. Watch 1, 3, 6, 8, 10, 何杯.", lesson:"N4 Core", cells:[["1","一杯","いっぱい",1],["2","二杯","にはい",0],["3","三杯","さんばい",1],["4","四杯","よんはい",0],["5","五杯","ごはい",0],["6","六杯","ろっぱい",1],["7","七杯","ななはい",0],["8","八杯","はっぱい",1],["9","九杯","きゅうはい",0],["10","十杯","じゅっぱい",1],["?","何杯","なんばい",1]] },
+      { cat:"items", title:"～着 (ちゃく · Suits, Coats & Dresses)", sub:"Full garments. Watch 1, 8, 10.", lesson:"N4 Core", cells:[["1","一着","いっちゃく",1],["2","二着","にちゃく",0],["3","三着","さんちゃく",0],["4","四着","よんちゃく",0],["5","五着","ごちゃく",0],["6","六着","ろくちゃく",0],["7","七着","ななちゃく",0],["8","八着","はっちゃく",1],["9","九着","きゅうちゃく",0],["10","十着","じゅっちゃく",1],["?","何着","なんちゃく",0]] },
+      { cat:"items", title:"～足 (そく · Pairs of Footwear)", sub:"Shoes, socks, boots. Watch 1, 3, 8, 10, 何足.", lesson:"N4 Core", cells:[["1","一足","いっそく",1],["2","二足","にそく",0],["3","三足","さんぞく",1],["4","四足","よんそく",0],["5","五足","ごそく",0],["6","六足","ろくそく",0],["7","七足","ななそく",0],["8","八足","はっそく",1],["9","九足","きゅうそく",0],["10","十足","じゅっそく",1],["?","何足","なんぞく",1]] },
+      { cat:"objects", title:"～個 (こ · Small & Compact Objects)", sub:"Eggs, candies, batteries, erasers. Watch 1, 6, 8, 10.", lesson:"L30–44", cells:[["1","一個","いっこ",1],["2","二個","にこ",0],["3","三個","さんこ",0],["4","四個","よんこ",0],["5","五個","ごこ",0],["6","六個","ろっこ",1],["7","七個","ななこ",0],["8","八個","はっこ",1],["9","九個","きゅうこ",0],["10","十個","じゅっこ",1],["?","何個","なんこ",0]] },
+      { cat:"objects", title:"～軒 (けん · Houses & Shops)", sub:"Houses, restaurants, stores. Watch 1, 3, 6, 8, 10, 何軒.", lesson:"N4 Core", cells:[["1","一軒","いっけん",1],["2","二軒","にけん",0],["3","三軒","さんげん",1],["4","四軒","よんけん",0],["5","五軒","ごけん",0],["6","六軒","ろっけん",1],["7","七軒","ななけん",0],["8","八軒","はっけん",1],["9","九軒","きゅうけん",0],["10","十軒","じゅっけん",1],["?","何軒","なんげん",1]] },
+      { cat:"objects", title:"～通 (つう · Letters & Emails)", sub:"Enveloped letters, emails, forms. Watch 1, 8, 10.", lesson:"N4 Core", cells:[["1","一通","いっつう",1],["2","二通","につう",0],["3","三通","さんつう",0],["4","四通","よんつう",0],["5","五通","ごつう",0],["6","六通","ろくつう",0],["7","七通","ななつう",0],["8","八通","はっつう",1],["9","九通","きゅうつう",0],["10","十通","じゅっつう",1],["?","何通","なんつう",0]] },
+      { cat:"living", title:"～頭 (とう · Large Animals)", sub:"Cows, horses, elephants, whales. Watch 1, 8, 10.", lesson:"N4 Core", cells:[["1","一頭","いっとう",1],["2","二頭","にとう",0],["3","三頭","さんとう",0],["4","四頭","よんとう",0],["5","五頭","ごとう",0],["6","六頭","ろくとう",0],["7","七頭","ななとう",0],["8","八頭","はっとう",1],["9","九頭","きゅうとう",0],["10","十頭","じゅっとう",1],["?","何頭","なんとう",0]] },
+      { cat:"living", title:"～羽 (わ · Birds & Rabbits)", sub:"Birds, chickens, rabbits. Watch 3 (さんば), 6, 10.", lesson:"L27", cells:[["1","一羽","いちわ",0],["2","二羽","にわ",0],["3","三羽","さんば",1],["4","四羽","よんわ",0],["5","五羽","ごわ",0],["6","六羽","ろくわ/ろっぱ",1],["7","七羽","ななわ",0],["8","八羽","はちわ",0],["9","九羽","きゅうわ",0],["10","十羽","じゅっぱ",1],["?","何羽","なんわ",0]] },
+      { cat:"living", title:"～名 (めい · People — Polite/Keigo)", sub:"Polite counter for guests/people (名様). Regular.", lesson:"L49–50", cells:[["1","一名","いちめい",0],["2","二名","にめい",0],["3","三名","さんめい",0],["4","四名","よんめい",0],["5","五名","ごめい",0],["6","六名","ろくめい",0],["7","七名","ななめい",0],["8","八名","はちめい",0],["9","九名","きゅうめい",0],["10","十名","じゅうめい",0],["?","何名様","なんめいさま",0]] },
+      { cat:"order", title:"～番 (ばん · Numbers & Order)", sub:"Platforms, rankings, item numbers. Regular.", lesson:"L26–50", cells:[["1","一番","いちばん",0],["2","二番","にばん",0],["3","三番","さんばん",0],["4","四番","よんばん",0],["5","五番","ごばん",0],["6","六番","ろくばん",0],["7","七番","ななばん",0],["8","八番","はちばん",0],["9","九番","きゅうばん",0],["10","十番","じゅうばん",0],["?","何番","なんばん",0]] },
+      { cat:"order", title:"～度 (ど · Degrees & Times)", sub:"Temperature, angles, occurrences. Regular.", lesson:"L32–47", cells:[["1","一度","いちど",0],["2","二度","にど",0],["3","三度","さんど",0],["4","四度","よんど",0],["5","五度","ごど",0],["10","十度","じゅうど",0],["20","二十度","にじゅうど",0],["30","三十度","さんじゅうど",0],["?","何度","なんど",0]] }
+    ];
+
+    const N4_GRAMMAR_RAW = `26|Explanatory ～んです|Plain + んです (な-Adj/N + なんです) · Vていただけませんか|Explaining reasons, asking for clarification, and polite requests.|頭が痛いんです。教えていただけませんか。
+27|Potential Form & ～しか|Potential Verbs (e.g. 話せる/食べられる) · ～しか～ない|Expressing ability ('can do'), spontaneous 見えます/聞こえます, and 'only' (しか).|私は日本語が話せます。ひらがなしか書けません。
+28|Simultaneous Actions & Listing|V1-stemながらV2 · Vています (habit) · ～し、～し|Doing two actions at once, habitual actions, and listing multiple reasons.|音楽を聞きながら勉強します。安いし、おいしいです。
+29|Resultant States & Regret|Intransitive Vています · Vてしまいました|Describing observed states (窓が開いています) and completed/regrettable actions.|窓が開いています。財布を忘れてしまいました。
+30|Intentional States & Prep|Transitive Vてあります · Vておきます|States intentionally prepared by someone (貼ってあります) and doing in advance.|壁にカレンダーが貼ってあります。予習しておきます。
+31|Volitional Form & Plans|Volitional + と思っています · V-dictつもりです · V-dict予定です|Expressing intentions, ongoing plans, and scheduled events.|日本へ留学しようと思っています。来年結婚する予定です。
+32|Advice & Conjecture|Vた/ないほうがいいです · ～でしょう / ～かもしれません|Giving advice ('had better'), probability (でしょう), and 'might' (かもしれません).|薬を飲んだほうがいいです。明日雨が降るかもしれません。
+33|Imperative & Prohibitive|Imperative (行け/食べろ) · Prohibitive (V-dictな) · ～という意味|Direct commands, 'don't!', and explaining signs/meanings.|早く行け！ここに入るな！これは「止まれ」という意味です。
+34|Following Instructions|Vた/Nのとおりに · Vたあとで · Vないで|Doing 'just as' instructed, 'after doing', and 'without doing'.|私が言ったとおりに書いてください。砂糖を入れないで飲みます。
+35|Conditionals (ば & なら)|Vば / い-Adjければ · Nなら · VばVほど|General conditionals ('if'), topic-based 'if' (なら), and 'the more... the more'.|安ければ買います。勉強すればするほど面白くなります。
+36|Purpose (ように) & Change|V-dict/ない ように · V-dictようになる · V-dictようにしている|Purpose with potential/non-volitional verbs, newly acquired abilities, daily efforts.|日本語が話せるようになりました。毎日運動するようにしています。
+37|Passive Voice (受身)|Passive Verbs (られる/あれる) · ～によって|Direct passive, adversity passive, and historical/artistic creation (によって).|母に叱られました。この本は世界中で読まれています。
+38|Nominalizer の|Plain + のは / のが / のを|Turning verb clauses into nouns for likes, skills, forgetting, and cleft sentences.|料理を作るのが好きです。鍵を閉めるのを忘れました。
+39|Causes & Reasons (て・ので)|Vて / Adjくて (emotion cause) · Plain + ので|Expressing cause of emotions/events and polite objective 'because' (ので).|ニュースを聞いて驚きました。用事があるので帰ります。
+40|Embedded Questions & Trying|Question + か · ～かどうか · Vてみます|Embedding questions inside sentences and 'try doing' (～てみる).|何時に始まるか分かりません。着てみてもいいですか。
+41|Polite Giving & Receiving|いただきます / くださいます / やります · Vていただけますか|Humble/honorific giving & receiving of objects and favors.|部長に本をいただきました。使い方を教えていただけますか。
+42|Purpose (ために) & Use|V-dict / Nの ために · V-dictのに|Volitional purpose ('in order to') and usefulness/cost ('for doing').|大学に入るために勉強します。この辞書は漢字を調べるのに便利です。
+43|Appearance (～そう) & Going|V-stem / Adj-stem + そうです · Vてきます|Visual appearance ('looks like / about to') and 'go do and come back'.|今にも雨が降りそうです。ちょっと切手を買ってきます。
+44|Excessive (～すぎる) & Easy/Hard|V-stem / Adj-stem + すぎる · V-stemやすい/にくい · ～にする|Doing too much, 'easy/hard to do', and making a choice (～にする).|昨日飲みすぎました。このペンは書きやすいです。
+45|Cases (場合は) & Despite (のに)|Plain + 場合は · Plain + のに|Formal 'in the event that' (場合は) and frustrated 'even though' (のに).|遅れる場合は連絡してください。約束したのに来ませんでした。
+46|Timing (ところ・ばかり) & はず|V-dict/ている/た ところ · Vたばかり · Plain + はず|Exact timing ('about to / in the middle of / just did') and logical expectation.|今ご飯を食べているところです。彼はもう着いたはずです。
+47|Hearsay (そうだ) & Seeming (ようだ)|Plain + そうです (hearsay) · Plain + ようです (seems)|Reporting what you heard vs. sensory/contextual judgment.|天気予報によると、明日雨だそうです。だれかいるようです。
+48|Causative Form (使役)|Causative (させる/あせる) · Vさせていただけませんか|Making or letting someone do something; polite permission ('Could you let me...').|子供に野菜を食べさせます。明日休ませていただけませんか。
+49|Honorific Language (尊敬語)|おV-stemになります · Special Honorifics (いらっしゃる/召し上がる)|Elevating the actions of superiors, customers, and respected people.|社長はもう帰られました。どうぞ召し上がってください。
+50|Humble Language (謙譲語)|おV-stemします · Special Humbles (参る/おる/申す/いたす)|Lowering your own actions to show respect to the listener.|私がお持ちします。ミラーと申します。明日参ります。`;
+    let N4_GRAMMAR = parsePipe(N4_GRAMMAR_RAW, p => ({ l: Number(p[0]), title: p[1], formula: p[2], note: p[3], ex: p[4] }));
+
+    // =========================================================================
+    // 4. REUSABLE COMPONENTS (KANJI STUDIO, VOCAB, JUKUGO, COUNTERS, GRAMMAR)
+    // =========================================================================
+    function createKanjiStudio(containerId, kanjiList, unitTitles, prefix) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+
+      const unitStart = kanjiList[0] ? kanjiList[0].unitId : 1;
+      const unitEnd = kanjiList[kanjiList.length - 1] ? kanjiList[kanjiList.length - 1].unitId : 20;
+
+      root.innerHTML = `
+        <div class="mode-bar">
+          <div class="mode-switch">
+            <button id="${prefix}-mode-studio" type="button" class="mode-btn active">▶ Stroke Animator &amp; Practice Studio</button>
+            <button id="${prefix}-mode-browse" type="button" class="mode-btn">📖 Browse All ${kanjiList.length} Kanji (Units ${unitStart}–${unitEnd})</button>
+          </div>
+          <span class="badge">${kanjiList.length} Kanji · Official KanjiVG Strokes</span>
+        </div>
+
+        <div id="${prefix}-studio-view">
+          <div class="card">
+            <div class="selector-row">
+              <div class="selector-left">
+                <label for="${prefix}-select" class="selector-label">SELECT KANJI:</label>
+                <select id="${prefix}-select" class="jp"></select>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button id="${prefix}-prev-k" type="button" class="btn">◀ Prev Kanji</button>
+                <button id="${prefix}-next-k" type="button" class="btn">Next Kanji ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="info-row">
+              <div id="${prefix}-char" class="kanji-tile jp"></div>
+              <div class="info-meta">
+                <div class="info-badges">
+                  <span id="${prefix}-unit-badge" class="badge"></span>
+                  <span id="${prefix}-stroke-badge" class="badge badge-red"></span>
+                </div>
+                <h2 id="${prefix}-meaning" class="info-meaning"></h2>
+                <div class="info-readings">
+                  <strong>Kun:</strong> <span id="${prefix}-kun" class="jp"></span> &nbsp;·&nbsp;
+                  <strong>On:</strong> <span id="${prefix}-on" class="jp on-read"></span>
+                </div>
+                <div id="${prefix}-vocab" class="vocab-pills jp"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">1. Step-by-Step Stroke Animator</h3>
+                  <p class="card-sub">Red stroke = active path · Numbers = stroke order</p>
+                </div>
+                <span id="${prefix}-step-badge" class="badge">Stroke 0 of 0</span>
+              </div>
+              <div class="grid-box">
+                <svg class="crosshair-svg" viewBox="0 0 109 109"><line x1="54.5" y1="0" x2="54.5" y2="109"/><line x1="0" y1="54.5" x2="109" y2="54.5"/></svg>
+                <svg id="${prefix}-anim-svg" class="anim-svg" viewBox="0 0 109 109">
+                  <g id="${prefix}-ghost"></g>
+                  <g id="${prefix}-strokes"></g>
+                  <g id="${prefix}-dot"></g>
+                  <g id="${prefix}-nums"></g>
+                </svg>
+              </div>
+              <div class="btn-row">
+                <button id="${prefix}-play" type="button" class="btn btn-red">▶ Play</button>
+                <button id="${prefix}-prev-s" type="button" class="btn">◀ Prev</button>
+                <button id="${prefix}-next-s" type="button" class="btn">Next ▶</button>
+                <button id="${prefix}-replay" type="button" class="btn">↻ Replay</button>
+              </div>
+              <div class="card-footer-row">
+                <div class="seg-wrap">
+                  <span>Speed:</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn ${prefix}-spd" data-speed="1100">Slow</button>
+                    <button type="button" class="seg-btn ${prefix}-spd active" data-speed="650">Normal</button>
+                    <button type="button" class="seg-btn ${prefix}-spd" data-speed="340">Fast</button>
+                  </div>
+                </div>
+                <div class="chk-group">
+                  <label class="chk-label"><input id="${prefix}-chk-nums" type="checkbox" checked /> Numbers</label>
+                  <label class="chk-label"><input id="${prefix}-chk-ghost" type="checkbox" checked /> Ghost</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">2. Interactive Practice Pad</h3>
+                  <p class="card-sub">Draw with mouse or finger · Trace or draw freehand</p>
+                </div>
+                <span id="${prefix}-pad-badge" class="badge">0 drawn</span>
+              </div>
+              <div class="grid-box">
+                <svg class="crosshair-svg" viewBox="0 0 109 109"><line x1="54.5" y1="0" x2="54.5" y2="109"/><line x1="0" y1="54.5" x2="109" y2="54.5"/></svg>
+                <svg id="${prefix}-pad-ghost" class="pad-ghost" viewBox="0 0 109 109"></svg>
+                <canvas id="${prefix}-canvas" class="pad-canvas" width="260" height="260"></canvas>
+              </div>
+              <div class="btn-row">
+                <button id="${prefix}-undo" type="button" class="btn">↶ Undo Stroke</button>
+                <button id="${prefix}-clear" type="button" class="btn btn-outline-red">✕ Clear Pad</button>
+              </div>
+              <div class="card-footer-row">
+                <div class="seg-wrap">
+                  <span>Trace Guide:</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn ${prefix}-trc active" data-trace="full">Full</button>
+                    <button type="button" class="seg-btn ${prefix}-trc" data-trace="active">Active</button>
+                    <button type="button" class="seg-btn ${prefix}-trc" data-trace="off">Off</button>
+                  </div>
+                </div>
+                <div class="brush-group">
+                  <span>Brush:</span>
+                  <button type="button" class="brush-btn ${prefix}-br" data-brush="5"><span style="width:5px;height:5px;"></span></button>
+                  <button type="button" class="brush-btn ${prefix}-br active" data-brush="9"><span style="width:9px;height:9px;"></span></button>
+                  <button type="button" class="brush-btn ${prefix}-br" data-brush="14"><span style="width:13px;height:13px;"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div>
+                <h3 class="card-title">3. Progressive Step-by-Step Breakdown</h3>
+                <p class="card-sub">Click any step box to jump the animator to that stroke.</p>
+              </div>
+              <span id="${prefix}-strip-cnt" style="font-size:12px; color:var(--muted); font-weight:600;">0 steps</span>
+            </div>
+            <div id="${prefix}-strip" class="breakdown-strip"></div>
+          </div>
+        </div>
+
+        <div id="${prefix}-browse-view" style="display:none;">
+          <div class="toolbar">
+            <select id="${prefix}-ufilter"></select>
+            <input id="${prefix}-search" type="text" placeholder="Search Kanji, meaning, reading, or vocabulary..." />
+            <span id="${prefix}-bcnt" class="counter-pill">${kanjiList.length} Kanji</span>
+          </div>
+          <div id="${prefix}-bgrid"></div>
+        </div>
+      `;
+
+      const $ = id => document.getElementById(`${prefix}-${id}`);
+      const sel = $("select"), gLayer = $("ghost"), sLayer = $("strokes"), dLayer = $("dot"), nLayer = $("nums");
+      const padGhost = $("pad-ghost"), canvas = $("canvas"), ctx = canvas ? canvas.getContext("2d") : null;
+      const strip = $("strip"), uFilter = $("ufilter"), bSearch = $("search"), bGrid = $("bgrid");
+
+      let cur = kanjiList[0], data = null, step = 0, playing = false, timer = null;
+      let speed = 650, trace = "full", brush = 9, drawing = false, strokes = [], pts = [];
+
+      // Populate select
+      unitTitles.forEach((t, i) => {
+        const uid = unitStart + i;
+        const og = document.createElement("optgroup");
+        og.label = t;
+        kanjiList.filter(x => x.unitId === uid).forEach(it => {
+          const o = document.createElement("option");
+          o.value = it.k;
+          const r = it.kun !== "—" ? it.kun.split(",")[0].trim() : it.on.split(",")[0].trim();
+          o.textContent = `${it.k} — ${it.m} (${r})`;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+
+      uFilter.innerHTML = `<option value="all">All Units (${kanjiList.length} Kanji)</option>` +
+        unitTitles.map((t, i) => `<option value="${unitStart + i}">${t}</option>`).join("");
+
+      function setMode(m) {
+        const isS = m === "studio";
+        $("mode-studio").classList.toggle("active", isS);
+        $("mode-browse").classList.toggle("active", !isS);
+        $("studio-view").style.display = isS ? "block" : "none";
+        $("browse-view").style.display = isS ? "none" : "block";
+        if (!isS) stop();
+      }
+
+      function stop() { playing = false; if (timer) { clearTimeout(timer); timer = null; } $("play").textContent = "▶ Play"; }
+      function start() { if (!data) return; if (step >= data.paths.length) step = 0; playing = true; $("play").textContent = "⏸ Pause"; tick(); }
+      function tick() { if (!playing || !data) return; if (step >= data.paths.length) { stop(); return; } renderStep(step + 1, true); timer = setTimeout(tick, speed + 180); }
+
+      function renderGhost() {
+        gLayer.innerHTML = "";
+        if (!data || !$("chk-ghost").checked) return;
+        data.paths.forEach(p => {
+          const el = document.createElementNS(SVG_NS, "path");
+          el.setAttribute("d", p.d); el.setAttribute("fill", "none");
+          el.setAttribute("stroke", "#e2e8f0"); el.setAttribute("stroke-width", "4.5");
+          el.setAttribute("stroke-linecap", "round"); el.setAttribute("stroke-linejoin", "round");
+          gLayer.appendChild(el);
+        });
+      }
+
+      function renderPadGhost() {
+        padGhost.innerHTML = "";
+        if (trace === "off") return;
+        if (data) {
+          if (trace === "full") {
+            data.paths.forEach(p => {
+              const el = document.createElementNS(SVG_NS, "path");
+              el.setAttribute("d", p.d); el.setAttribute("fill", "none");
+              el.setAttribute("stroke", "rgba(148,163,184,0.38)"); el.setAttribute("stroke-width", "5");
+              el.setAttribute("stroke-linecap", "round"); padGhost.appendChild(el);
+            });
+          } else if (trace === "active") {
+            const p = data.paths[Math.max(0, step - 1)];
+            if (p) {
+              const el = document.createElementNS(SVG_NS, "path");
+              el.setAttribute("d", p.d); el.setAttribute("fill", "none");
+              el.setAttribute("stroke", "rgba(220,38,38,0.38)"); el.setAttribute("stroke-width", "5.2");
+              el.setAttribute("stroke-linecap", "round"); padGhost.appendChild(el);
+            }
+          }
+        } else {
+          padGhost.innerHTML = `<text x="54.5" y="76" text-anchor="middle" font-size="68" font-weight="700" fill="rgba(148,163,184,0.28)">${cur.k}</text>`;
+        }
+      }
+
+      function renderStep(n, anim) {
+        if (!data) return;
+        step = Math.max(0, Math.min(n, data.paths.length));
+        $("step-badge").textContent = `Stroke ${step} of ${data.paths.length}`;
+        sLayer.innerHTML = dLayer.innerHTML = nLayer.innerHTML = "";
+        for (let i = 0; i < step; i++) {
+          const p = data.paths[i], last = i === step - 1;
+          const el = document.createElementNS(SVG_NS, "path");
+          el.setAttribute("d", p.d); el.setAttribute("fill", "none");
+          el.setAttribute("stroke", last ? "#dc2626" : "#1e293b");
+          el.setAttribute("stroke-width", last ? "4.8" : "4.0");
+          el.setAttribute("stroke-linecap", "round"); el.setAttribute("stroke-linejoin", "round");
+          if (last && anim) {
+            el.style.strokeDasharray = `${p.length}`; el.style.strokeDashoffset = `${p.length}`;
+            requestAnimationFrame(() => { el.style.transition = `stroke-dashoffset ${speed}ms ease-out`; el.style.strokeDashoffset = "0"; });
+          }
+          sLayer.appendChild(el);
+          if (last) {
+            const c = document.createElementNS(SVG_NS, "circle");
+            c.setAttribute("cx", p.start.x); c.setAttribute("cy", p.start.y);
+            c.setAttribute("r", "3.6"); c.setAttribute("fill", "#dc2626");
+            c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "1.3");
+            dLayer.appendChild(c);
+          }
+        }
+        if ($("chk-nums").checked) {
+          const lim = step === 0 ? data.numbers.length : Math.min(step, data.numbers.length);
+          for (let i = 0; i < lim; i++) {
+            const nm = data.numbers[i];
+            const t = document.createElementNS(SVG_NS, "text");
+            t.textContent = nm.text;
+            if (nm.transform) t.setAttribute("transform", nm.transform);
+            if (nm.x) t.setAttribute("x", nm.x);
+            if (nm.y) t.setAttribute("y", nm.y);
+            t.setAttribute("font-size", "8.5"); t.setAttribute("font-weight", "700");
+            t.setAttribute("fill", i === step - 1 ? "#dc2626" : "#1e3a8a");
+            nLayer.appendChild(t);
+          }
+        }
+        strip.querySelectorAll(".step-box").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === step));
+        if (trace === "active") renderPadGhost();
+      }
+
+      function renderStrip() {
+        strip.innerHTML = "";
+        if (!data) return;
+        data.paths.forEach((_, idx) => {
+          const sn = idx + 1;
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "step-box"; btn.dataset.step = String(sn);
+          btn.innerHTML = `<span class="step-label">Step ${sn}</span><div class="step-svg-wrap"></div>`;
+          const svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("viewBox", "0 0 109 109");
+          for (let i = 0; i <= idx; i++) {
+            const p = document.createElementNS(SVG_NS, "path");
+            p.setAttribute("d", data.paths[i].d); p.setAttribute("fill", "none");
+            p.setAttribute("stroke", i === idx ? "#dc2626" : "#1e293b");
+            p.setAttribute("stroke-width", i === idx ? "5.2" : "4.0");
+            p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+            svg.appendChild(p);
+          }
+          btn.querySelector(".step-svg-wrap").appendChild(svg);
+          btn.addEventListener("click", () => { stop(); renderStep(sn, true); });
+          strip.appendChild(btn);
+        });
+      }
+
+      function redraw() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const draw = (arr, sz) => {
+          if (!arr.length) return;
+          ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1e293b"; ctx.fillStyle = "#1e293b"; ctx.lineWidth = sz;
+          if (arr.length === 1) { ctx.beginPath(); ctx.arc(arr[0].x, arr[0].y, sz / 2, 0, Math.PI * 2); ctx.fill(); return; }
+          ctx.beginPath(); ctx.moveTo(arr[0].x, arr[0].y);
+          for (let i = 1; i < arr.length; i++) ctx.lineTo(arr[i].x, arr[i].y);
+          ctx.stroke();
+        };
+        strokes.forEach(s => draw(s.pts, s.sz));
+        if (pts.length) draw(pts, brush);
+      }
+      function clearPad() { strokes = []; pts = []; $("pad-badge").textContent = "0 drawn"; redraw(); }
+
+      async function loadKanji(obj) {
+        stop(); cur = obj; sel.value = obj.k;
+        $("char").textContent = obj.k;
+        $("unit-badge").textContent = obj.unitTitle;
+        $("stroke-badge").textContent = `${obj.s} Strokes`;
+        $("meaning").textContent = obj.m;
+        $("kun").textContent = obj.kun;
+        $("on").textContent = obj.on;
+        $("vocab").innerHTML = obj.v.map(s => `<span class="vocab-pill">${s}</span>`).join("");
+        clearPad();
+        gLayer.innerHTML = sLayer.innerHTML = dLayer.innerHTML = nLayer.innerHTML = padGhost.innerHTML = strip.innerHTML = "";
+        $("step-badge").textContent = "Loading...";
+        $("strip-cnt").textContent = "Loading...";
+        try {
+          const res = await fetchKanjiVG(obj.k);
+          if (cur.k !== obj.k) return;
+          data = res;
+          $("stroke-badge").textContent = `${data.paths.length} Strokes`;
+          $("strip-cnt").textContent = `${data.paths.length} progressive steps`;
+          renderGhost(); renderStrip(); renderPadGhost();
+          step = 0; renderStep(0, false); start();
+        } catch (_) {
+          if (cur.k !== obj.k) return;
+          data = null;
+          $("step-badge").textContent = `${obj.s} Strokes (Offline)`;
+          $("strip-cnt").textContent = "Offline fallback — connect to internet for animated paths";
+          sLayer.innerHTML = `<text x="54.5" y="76" text-anchor="middle" font-size="68" font-weight="700" fill="#1e293b">${obj.k}</text>`;
+          renderPadGhost();
+        }
+      }
+
+      $("mode-studio").addEventListener("click", () => setMode("studio"));
+      $("mode-browse").addEventListener("click", () => setMode("browse"));
+      sel.addEventListener("change", () => { const f = kanjiList.find(x => x.k === sel.value); if (f) loadKanji(f); });
+      $("prev-k").addEventListener("click", () => loadKanji(kanjiList[(cur.idx - 1 + kanjiList.length) % kanjiList.length]));
+      $("next-k").addEventListener("click", () => loadKanji(kanjiList[(cur.idx + 1) % kanjiList.length]));
+      $("play").addEventListener("click", () => playing ? stop() : start());
+      $("prev-s").addEventListener("click", () => { stop(); renderStep(Math.max(1, step - 1), false); });
+      $("next-s").addEventListener("click", () => { stop(); if (data) renderStep(Math.min(data.paths.length, step + 1), true); });
+      $("replay").addEventListener("click", () => { stop(); step = 0; renderStep(0, false); start(); });
+      $("chk-nums").addEventListener("change", () => renderStep(step, false));
+      $("chk-ghost").addEventListener("change", renderGhost);
+      $("undo").addEventListener("click", () => { strokes.pop(); $("pad-badge").textContent = `${strokes.length} drawn`; redraw(); });
+      $("clear").addEventListener("click", clearPad);
+
+      root.querySelectorAll(`.${prefix}-spd`).forEach(b => b.addEventListener("click", () => {
+        speed = Number(b.dataset.speed);
+        root.querySelectorAll(`.${prefix}-spd`).forEach(x => x.classList.toggle("active", x === b));
+      }));
+      root.querySelectorAll(`.${prefix}-trc`).forEach(b => b.addEventListener("click", () => {
+        trace = b.dataset.trace;
+        root.querySelectorAll(`.${prefix}-trc`).forEach(x => x.classList.toggle("active", x === b));
+        renderPadGhost();
+      }));
+      root.querySelectorAll(`.${prefix}-br`).forEach(b => b.addEventListener("click", () => {
+        brush = Number(b.dataset.brush);
+        root.querySelectorAll(`.${prefix}-br`).forEach(x => x.classList.toggle("active", x === b));
+      }));
+
+      if (canvas) {
+        const pt = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) }; };
+        const end = () => { if (!drawing) return; drawing = false; if (pts.length) strokes.push({ pts, sz: brush }); pts = []; $("pad-badge").textContent = `${strokes.length} drawn`; redraw(); };
+        canvas.addEventListener("pointerdown", e => { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (_) {} drawing = true; pts = [pt(e)]; redraw(); });
+        canvas.addEventListener("pointermove", e => { if (!drawing) return; e.preventDefault(); pts.push(pt(e)); redraw(); });
+        canvas.addEventListener("pointerup", end);
+        canvas.addEventListener("pointerleave", end);
+        canvas.addEventListener("pointercancel", end);
+      }
+
+      function renderBrowse() {
+        const uv = uFilter.value, q = bSearch.value.trim().toLowerCase();
+        bGrid.innerHTML = "";
+        let shown = 0;
+        const frag = document.createDocumentFragment();
+        unitTitles.forEach((t, i) => {
+          const uid = unitStart + i;
+          if (!q && uv !== "all" && String(uid) !== uv) return;
+          const items = kanjiList.filter(it => it.unitId === uid && (!q || it.k.includes(q) || it.m.toLowerCase().includes(q) || it.kun.includes(q) || it.on.includes(q) || it.v.some(v => v.toLowerCase().includes(q))));
+          if (!items.length) return;
+          shown += items.length;
+          const grp = document.createElement("div"); grp.className = "unit-group";
+          grp.innerHTML = `<div class="unit-header"><span>${t}</span><span>${items.length} Kanji</span></div>`;
+          const g = document.createElement("div"); g.className = "browse-grid";
+          items.forEach(obj => {
+            const c = document.createElement("div"); c.className = "browse-card";
+            c.innerHTML = `<div class="browse-char jp">${obj.k}</div><div class="browse-meta"><div class="browse-meaning">${obj.m}</div><div class="browse-read jp">${obj.kun !== "—" ? obj.kun : obj.on}</div><div class="browse-strokes">${obj.s} strokes · Click to animate</div></div>`;
+            c.addEventListener("click", () => { setMode("studio"); loadKanji(obj); window.scrollTo({ top: 0, behavior: "smooth" }); });
+            g.appendChild(c);
+          });
+          grp.appendChild(g); frag.appendChild(grp);
+        });
+        if (!shown) bGrid.innerHTML = `<div class="empty-state">No matching Kanji found.</div>`;
+        else bGrid.appendChild(frag);
+        $("bcnt").textContent = `${shown} of ${kanjiList.length} Kanji`;
+      }
+
+      uFilter.addEventListener("change", renderBrowse);
+      bSearch.addEventListener("input", renderBrowse);
+      renderBrowse();
+      loadKanji(kanjiList[0]);
+    }
+
+    function createVocabTab(containerId, vocabList, lStart, lEnd, prefix) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+      root.innerHTML = `
+        <div class="toolbar">
+          <select id="${prefix}-l"></select>
+          <select id="${prefix}-c">
+            <option value="all">All Categories</option>
+            <option value="Noun">Noun</option><option value="Verb">Verb</option>
+            <option value="Adjective">Adjective</option><option value="Adverb">Adverb</option>
+            <option value="Katakana">Katakana</option>
+          </select>
+          <input id="${prefix}-s" type="text" placeholder="Search Japanese, reading, romaji, or English..." />
+          <button id="${prefix}-st" type="button" class="btn btn-toggle">Self-Test: OFF</button>
+          <button id="${prefix}-fc" type="button" class="btn btn-toggle">Flashcards</button>
+          <span id="${prefix}-cnt" class="counter-pill">0 words</span>
+        </div>
+        <div id="${prefix}-body"></div>
+      `;
+      const $ = id => document.getElementById(`${prefix}-${id}`);
+      const lSel = $("l"), cSel = $("c"), sIn = $("s"), stBtn = $("st"), fcBtn = $("fc"), body = $("body");
+      let selfTest = false, fcMode = false, fcIdx = 0, fcFlip = false, fcDeck = [];
+
+      let lOpts = `<option value="all">All Lessons (L${lStart}–L${lEnd})</option>`;
+      for (let i = lStart; i <= lEnd; i++) lOpts += `<option value="${i}" ${i === lStart ? "selected" : ""}>Lesson ${i}</option>`;
+      lSel.innerHTML = lOpts;
+
+      function getFiltered() {
+        const lv = lSel.value, cv = cSel.value, q = sIn.value.trim().toLowerCase();
+        return vocabList.filter(v => (q || lv === "all" || String(v.l) === lv) && (cv === "all" || v.c === cv) && (!q || v.w.includes(q) || v.r.includes(q) || v.ro.toLowerCase().includes(q) || v.m.toLowerCase().includes(q)));
+      }
+
+      function render() {
+        const rows = getFiltered();
+        $("cnt").textContent = `${rows.length} words`;
+        if (!rows.length) { body.innerHTML = `<div class="empty-state">No matching vocabulary found.</div>`; return; }
+
+        if (fcMode) {
+          if (!fcDeck.length) fcDeck = rows.slice();
+          fcIdx = Math.max(0, Math.min(fcIdx, fcDeck.length - 1));
+          const cur = fcDeck[fcIdx];
+          body.innerHTML = `
+            <div class="flashcard-wrap">
+              <div style="font-size:12px; color:var(--muted); margin-bottom:8px; font-weight:700;">Card ${fcIdx + 1} of ${fcDeck.length} · Lesson ${cur.l} (${cur.c})</div>
+              <div id="${prefix}-card" class="flashcard">
+                ${!fcFlip
+                  ? `<div class="fc-front jp">${cur.w}</div><div style="font-size:12px; color:var(--muted); margin-top:12px;">Click card to flip</div>`
+                  : `<div class="fc-back-read jp">${cur.r} <span style="font-size:13px; color:var(--muted);">(${cur.ro})</span></div><div class="fc-back-mean">${cur.m}</div>`
+                }
+              </div>
+              <div class="btn-row" style="margin-top:14px;">
+                <button id="${prefix}-fc-prev" type="button" class="btn">◀ Prev</button>
+                <button id="${prefix}-fc-flip" type="button" class="btn btn-primary">Flip Card</button>
+                <button id="${prefix}-fc-next" type="button" class="btn">Next ▶</button>
+                <button id="${prefix}-fc-shuf" type="button" class="btn">🔀 Shuffle</button>
+              </div>
+            </div>
+          `;
+          $("card").addEventListener("click", () => { fcFlip = !fcFlip; render(); });
+          $("fc-flip").addEventListener("click", () => { fcFlip = !fcFlip; render(); });
+          $("fc-prev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlip = false; render(); });
+          $("fc-next").addEventListener("click", () => { fcIdx = (fcIdx + 1) % fcDeck.length; fcFlip = false; render(); });
+          $("fc-shuf").addEventListener("click", () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; fcFlip = false; render(); });
+          return;
+        }
+
+        const blur = selfTest ? "blur-cell" : "";
+        body.innerHTML = `<div class="table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>Japanese</th><th>Reading</th><th>Romaji</th><th>English Meaning</th><th>Type</th></tr></thead><tbody>${
+          rows.map(v => `<tr class="${selfTest ? "st-row" : ""}" style="${selfTest ? "cursor:pointer;" : ""}"><td><strong>L${v.l}</strong></td><td class="jp" style="font-weight:700; font-size:15px;">${v.w}</td><td class="jp ${blur}" style="color:var(--accent); font-weight:600;">${v.r}</td><td class="${blur}" style="color:var(--muted);">${v.ro}</td><td class="${blur}" style="font-weight:600;">${v.m}</td><td><span class="badge">${v.c}</span></td></tr>`).join("")
+        }</tbody></table></div></div>`;
+        if (selfTest) {
+          body.querySelectorAll(".st-row").forEach(tr => tr.addEventListener("click", () => tr.querySelectorAll(".blur-cell").forEach(c => c.classList.toggle("revealed"))));
+        }
+      }
+
+      const resetDeck = () => { fcDeck = getFiltered(); fcIdx = 0; fcFlip = false; render(); };
+      lSel.addEventListener("change", resetDeck);
+      cSel.addEventListener("change", resetDeck);
+      sIn.addEventListener("input", resetDeck);
+      stBtn.addEventListener("click", () => { selfTest = !selfTest; stBtn.classList.toggle("active", selfTest); stBtn.textContent = selfTest ? "Self-Test: ON" : "Self-Test: OFF"; render(); });
+      fcBtn.addEventListener("click", () => { fcMode = !fcMode; fcBtn.classList.toggle("active", fcMode); fcDeck = getFiltered(); fcIdx = 0; fcFlip = false; render(); });
+      render();
+    }
+
+    function createJukugoTab(containerId, themes, prefix) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+      const total = themes.reduce((a, t) => a + t.items.length, 0);
+      root.innerHTML = `
+        <div class="toolbar">
+          <select id="${prefix}-t"><option value="all">All ${themes.length} Themes (${total} Jukugo)</option>${themes.map(t => `<option value="${t.id}">${t.title} (${t.items.length})</option>`).join("")}</select>
+          <input id="${prefix}-s" type="text" placeholder="Search Jukugo, reading, meaning, or kanji..." />
+          <button id="${prefix}-st" type="button" class="btn btn-toggle">Self-Test: OFF</button>
+          <span id="${prefix}-cnt" class="counter-pill">${total} Jukugo</span>
+        </div>
+        <div id="${prefix}-body"></div>
+      `;
+      const $ = id => document.getElementById(`${prefix}-${id}`);
+      let selfTest = false;
+
+      function render() {
+        const tv = $("t").value, q = $("s").value.trim().toLowerCase();
+        const body = $("body"); body.innerHTML = "";
+        let shown = 0;
+        themes.forEach(th => {
+          if (tv !== "all" && String(th.id) !== tv) return;
+          const m = th.items.filter(it => !q || it[0].includes(q) || it[1].includes(q) || it[2].toLowerCase().includes(q) || it[3].toLowerCase().includes(q));
+          if (!m.length) return;
+          shown += m.length;
+          const card = document.createElement("div"); card.className = "table-card";
+          const blur = selfTest ? "blur-cell" : "";
+          card.innerHTML = `<div class="unit-header" style="border-radius:0;"><span>${th.title}</span><span>${m.length} Words</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th style="width:18%;">Jukugo</th><th style="width:22%;">Reading</th><th style="width:30%;">Meaning</th><th style="width:30%;">Kanji Breakdown</th></tr></thead><tbody>${
+            m.map(([w, r, me, b, ir]) => `<tr class="${selfTest ? "st-row" : ""}" style="${selfTest ? "cursor:pointer;" : ""}"><td class="jp" style="font-size:15px; font-weight:700;">${w}${ir ? '<span class="irreg-badge">irreg.</span>' : ''}</td><td class="jp ${blur}" style="color:var(--red); font-weight:700;">${r}</td><td class="${blur}">${me}</td><td class="jp" style="color:var(--muted); font-size:12px;">${b}</td></tr>`).join("")
+          }</tbody></table></div>`;
+          if (selfTest) card.querySelectorAll(".st-row").forEach(tr => tr.addEventListener("click", () => tr.querySelectorAll(".blur-cell").forEach(c => c.classList.toggle("revealed"))));
+          body.appendChild(card);
+        });
+        if (!shown) body.innerHTML = `<div class="empty-state">No matching Jukugo found.</div>`;
+        $("cnt").textContent = `${shown} of ${total} Jukugo`;
+      }
+
+      $("t").addEventListener("change", render);
+      $("s").addEventListener("input", render);
+      $("st").addEventListener("click", () => { selfTest = !selfTest; $("st").classList.toggle("active", selfTest); $("st").textContent = selfTest ? "Self-Test: ON" : "Self-Test: OFF"; render(); });
+      render();
+    }
+
+    function createCountersTab(containerId, data, cats, prefix) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+      root.innerHTML = `
+        <div class="toolbar">
+          <select id="${prefix}-c"><option value="all">All Categories (${data.length} Tables)</option>${cats.map(c => `<option value="${c[0]}">${c[1]}</option>`).join("")}</select>
+          <input id="${prefix}-s" type="text" placeholder="Search counters by kanji, reading, or usage..." />
+          <span id="${prefix}-cnt" class="counter-pill">${data.length} Tables</span>
+        </div>
+        <div style="margin-bottom:10px; font-size:12px; color:var(--muted);"><span class="irreg-badge" style="margin:0 6px 0 0;">★ Sound Change / Irregular</span> Highlighted in crimson red.</div>
+        <div id="${prefix}-body"></div>
+      `;
+      const $ = id => document.getElementById(`${prefix}-${id}`);
+      function render() {
+        const cv = $("c").value, q = $("s").value.trim().toLowerCase();
+        const m = data.filter(x => (cv === "all" || x.cat === cv) && (!q || x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q) || x.cells.some(cl => cl[1].includes(q) || cl[2].includes(q))));
+        $("cnt").textContent = `${m.length} of ${data.length} Tables`;
+        if (!m.length) { $("body").innerHTML = `<div class="empty-state">No matching counters found.</div>`; return; }
+        $("body").innerHTML = m.map(c => `
+          <div class="counter-card">
+            <div class="counter-header">
+              <div><strong class="jp">${c.title}</strong><div class="counter-sub">${c.sub}</div></div>
+              <span class="badge" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.35);">${c.lesson}</span>
+            </div>
+            <div class="counter-grid">${c.cells.map(([n, jp, r, ir]) => `<div class="counter-cell ${ir ? "irreg" : ""}"><div class="counter-num"><span>${n}</span>${ir ? "<span>★</span>" : ""}</div><div class="counter-jp jp">${jp}</div><div class="counter-read jp">${r}</div></div>`).join("")}</div>
+          </div>
+        `).join("");
+      }
+      $("c").addEventListener("change", render);
+      $("s").addEventListener("input", render);
+      render();
+    }
+
+    function createGrammarTab(containerId, list, ranges, prefix) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+      root.innerHTML = `
+        <div class="toolbar">
+          <select id="${prefix}-r"><option value="all">All 25 Lessons</option>${ranges.map(r => `<option value="${r[0]}">${r[1]}</option>`).join("")}</select>
+          <input id="${prefix}-s" type="text" placeholder="Search grammar pattern, lesson topic, or example..." />
+          <button id="${prefix}-exp" type="button" class="btn">Expand All</button>
+          <button id="${prefix}-col" type="button" class="btn">Collapse All</button>
+          <span id="${prefix}-cnt" class="counter-pill">${list.length} Lessons</span>
+        </div>
+        <div id="${prefix}-body"></div>
+      `;
+      const $ = id => document.getElementById(`${prefix}-${id}`);
+      function render() {
+        const rv = $("r").value, q = $("s").value.trim().toLowerCase();
+        const m = list.filter(g => {
+          if (rv !== "all") { const [a, b] = rv.split("-").map(Number); if (g.l < a || g.l > b) return false; }
+          return !q || g.title.toLowerCase().includes(q) || g.formula.toLowerCase().includes(q) || g.note.toLowerCase().includes(q) || g.ex.toLowerCase().includes(q) || `lesson ${g.l}`.includes(q);
+        });
+        $("cnt").textContent = `${m.length} of ${list.length} Lessons`;
+        if (!m.length) { $("body").innerHTML = `<div class="empty-state">No matching grammar lessons found.</div>`; return; }
+        $("body").innerHTML = m.map((g, i) => `
+          <div class="acc-item ${i === 0 ? "open" : ""}">
+            <button type="button" class="acc-head">
+              <span class="acc-title">Lesson ${g.l}: ${g.title}</span>
+              <span class="acc-chevron">▼</span>
+            </button>
+            <div class="acc-body">
+              <div class="g-point">
+                <div class="g-formula jp">${g.formula}</div>
+                <div class="g-note">${g.note}</div>
+                <div class="g-ex jp"><strong>Example:</strong> ${g.ex}</div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        $("body").querySelectorAll(".acc-head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+      }
+      $("r").addEventListener("change", render);
+      $("s").addEventListener("input", render);
+      $("exp").addEventListener("click", () => $("body").querySelectorAll(".acc-item").forEach(x => x.classList.add("open")));
+      $("col").addEventListener("click", () => $("body").querySelectorAll(".acc-item").forEach(x => x.classList.remove("open")));
+      render();
+    }
+
+    // =========================================================================
+    // 5. DEDICATED TAB INITIALIZERS (KANA, N5/N4 WORDS, N5/N4 PARTICLES)
+    // =========================================================================
+    function initKanaTab() {
+      const root = document.getElementById("panel-kana");
+      if (!root) return;
+
+      const H_BASIC = "あ:a,い:i,う:u,え:e,お:o,か:ka,き:ki,く:ku,け:ke,こ:ko,さ:sa,し:shi,す:su,せ:se,そ:so,た:ta,ち:chi,つ:tsu,て:te,と:to,な:na,に:ni,ぬ:nu,ね:ne,の:no,は:ha,ひ:hi,ふ:fu,へ:he,ほ:ho,ま:ma,み:mi,む:mu,め:me,も:mo,や:ya,,ゆ:yu,,よ:yo,ら:ra,り:ri,る:ru,れ:re,ろ:ro,わ:wa,,,を:wo,ん:n".split(",");
+      const H_DAK = "が:ga,ぎ:gi,ぐ:gu,げ:ge,ご:go,ざ:za,じ:ji,ず:zu,ぜ:ze,ぞ:zo,だ:da,ぢ:ji,づ:zu,で:de,ど:do,ば:ba,び:bi,ぶ:bu,べ:be,ぼ:bo,ぱ:pa,ぴ:pi,ぷ:pu,ぺ:pe,ぽ:po".split(",");
+      const H_YOON = "きゃ:kya,きゅ:kyu,きょ:kyo,しゃ:sha,しゅ:shu,しょ:sho,ちゃ:cha,ちゅ:chu,ちょ:cho,にゃ:nya,にゅ:nyu,にょ:nyo,ひゃ:hya,ひゅ:hyu,ひょ:hyo,みゃ:mya,みゅ:myu,みょ:myo,りゃ:rya,りゅ:ryu,りょ:ryo,ぎゃ:gya,ぎゅ:gyu,ぎょ:gyo,じゃ:ja,じゅ:ju,じょ:jo,びゃ:bya,びゅ:byu,びょ:byo,ぴゃ:pya,ぴゅ:pyu,ぴょ:pyo".split(",");
+      const K_BASIC = "ア:a,イ:i,ウ:u,エ:e,オ:o,カ:ka,キ:ki,ク:ku,ケ:ke,コ:ko,サ:sa,シ:shi,ス:su,セ:se,ソ:so,タ:ta,チ:chi,ツ:tsu,テ:te,ト:to,ナ:na,ニ:ni,ヌ:nu,ネ:ne,ノ:no,ハ:ha,ヒ:hi,フ:fu,ヘ:he,ホ:ho,マ:ma,ミ:mi,ム:mu,メ:me,モ:mo,ヤ:ya,,ユ:yu,,ヨ:yo,ラ:ra,リ:ri,ル:ru,レ:re,ロ:ro,ワ:wa,,,ヲ:wo,ン:n".split(",");
+      const K_DAK = "ガ:ga,ギ:gi,グ:gu,ゲ:ge,ゴ:go,ザ:za,ジ:ji,ズ:zu,ゼ:ze,ゾ:zo,ダ:da,ヂ:ji,ヅ:zu,デ:de,ド:do,バ:ba,ビ:bi,ブ:bu,ベ:be,ボ:bo,パ:pa,ピ:pi,プ:pu,ペ:pe,ポ:po".split(",");
+      const K_YOON = "キャ:kya,キュ:kyu,キョ:kyo,シャ:sha,シュ:shu,ショ:sho,チャ:cha,チュ:chu,チョ:cho,ニャ:nya,ニュ:nyu,ニョ:nyo,ヒャ:hya,ヒュ:hyu,ヒョ:hyo,ミャ:mya,ミュ:myu,ミョ:myo,リャ:rya,リュ:ryu,リョ:ryo,ギャ:gya,ギュ:gyu,ギョ:gyo,ジャ:ja,ジュ:ju,ジョ:jo,ビャ:bya,ビュ:byu,ビョ:byo,ピャ:pya,ピュ:pyu,ピョ:pyo".split(",");
+      const K_EXT = "ファ:fa,フィ:fi,フェ:fe,フォ:fo,ティ:ti,ディ:di,ウィ:wi,ウェ:we,ウォ:wo,ヴァ:va,ヴィ:vi,ヴェ:ve,シェ:she,ジェ:je,チェ:che".split(",");
+
+      const renderGrid = (arr, cols3) => `<div class="${cols3 ? "kana-grid-3" : "kana-grid"}">${arr.map(item => {
+        if (!item) return `<div class="kana-empty"></div>`;
+        const [ch, ro] = item.split(":");
+        return `<button type="button" class="kana-cell" data-ch="${ch}" data-ro="${ro}"><div class="kana-char jp">${ch}</div><div class="kana-romaji">${ro}</div></button>`;
+      }).join("")}</div>`;
+
+      root.innerHTML = `
+        <div class="sub-tabs" id="kana-subtabs">
+          <button type="button" class="sub-tab-btn active" data-ksub="hira">ひらがな Hiragana</button>
+          <button type="button" class="sub-tab-btn" data-ksub="kata">カタカナ Katakana</button>
+          <button type="button" class="sub-tab-btn" data-ksub="pad">✍️ Writing Pad &amp; Audio</button>
+          <button type="button" class="sub-tab-btn" data-ksub="quiz">🎯 Quick Kana Quiz</button>
+        </div>
+
+        <div id="ksub-hira">
+          <div class="card"><div class="card-head"><h3 class="card-title">Basic 46 Hiragana (Gojūon)</h3><span class="card-sub">Click any character to hear &amp; practice</span></div>${renderGrid(H_BASIC, false)}</div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Dakuten &amp; Handakuten (25)</h3></div>${renderGrid(H_DAK, false)}</div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Yōon Combinations (33)</h3></div>${renderGrid(H_YOON, true)}</div>
+        </div>
+
+        <div id="ksub-kata" style="display:none;">
+          <div class="card"><div class="card-head"><h3 class="card-title">Basic 46 Katakana (Gojūon)</h3><span class="card-sub">Click any character to hear &amp; practice</span></div>${renderGrid(K_BASIC, false)}</div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Dakuten &amp; Handakuten (25)</h3></div>${renderGrid(K_DAK, false)}</div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Yōon Combinations (33)</h3></div>${renderGrid(K_YOON, true)}</div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Extended Katakana (Loanwords)</h3></div>${renderGrid(K_EXT, false)}</div>
+        </div>
+
+        <div id="ksub-pad" style="display:none;">
+          <div class="card" style="max-width:460px; margin:0 auto; text-align:center;">
+            <div class="card-head">
+              <div><h3 id="kpad-title" class="card-title jp">あ (a)</h3><p class="card-sub">Draw with mouse or finger</p></div>
+              <button id="kpad-speak" type="button" class="btn btn-primary">🔊 Pronounce</button>
+            </div>
+            <div class="grid-box">
+              <svg class="crosshair-svg" viewBox="0 0 109 109"><line x1="54.5" y1="0" x2="54.5" y2="109"/><line x1="0" y1="54.5" x2="109" y2="54.5"/></svg>
+              <svg id="kpad-ghost" class="pad-ghost" viewBox="0 0 109 109"><text x="54.5" y="78" text-anchor="middle" font-size="72" font-weight="700" fill="rgba(148,163,184,0.3)">あ</text></svg>
+              <canvas id="kpad-canvas" class="pad-canvas" width="260" height="260"></canvas>
+            </div>
+            <div class="btn-row">
+              <button id="kpad-undo" type="button" class="btn">↶ Undo</button>
+              <button id="kpad-clear" type="button" class="btn btn-outline-red">✕ Clear</button>
+              <button id="kpad-guide" type="button" class="btn btn-toggle active">Guide: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ksub-quiz" style="display:none;">
+          <div class="card quiz-box">
+            <div class="toolbar" style="justify-content:center; margin-bottom:12px;">
+              <select id="kq-script"><option value="both">Hiragana + Katakana</option><option value="hira">Hiragana Only</option><option value="kata">Katakana Only</option></select>
+              <span id="kq-score" class="badge">Score: 0 · Streak: 0</span>
+            </div>
+            <div id="kq-prompt" class="quiz-prompt jp">あ</div>
+            <div id="kq-opts" class="quiz-options"></div>
+            <div id="kq-msg" style="margin-top:12px; font-weight:700; font-size:13px; min-height:20px;"></div>
+          </div>
+        </div>
+      `;
+
+      let curKana = { ch: "あ", ro: "a" }, guideOn = true, kDrawing = false, kStrokes = [], kPts = [];
+      const kCanvas = document.getElementById("kpad-canvas"), kCtx = kCanvas ? kCanvas.getContext("2d") : null;
+
+      function switchKSub(name) {
+        root.querySelectorAll("#kana-subtabs .sub-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.ksub === name));
+        ["hira", "kata", "pad", "quiz"].forEach(s => { document.getElementById("ksub-" + s).style.display = s === name ? "block" : "none"; });
+        if (name === "quiz") nextQuiz();
+      }
+      root.querySelectorAll("#kana-subtabs .sub-tab-btn").forEach(b => b.addEventListener("click", () => switchKSub(b.dataset.ksub)));
+
+      function updatePadChar(ch, ro) {
+        curKana = { ch, ro };
+        document.getElementById("kpad-title").textContent = `${ch} (${ro})`;
+        document.getElementById("kpad-ghost").innerHTML = guideOn ? `<text x="54.5" y="78" text-anchor="middle" font-size="72" font-weight="700" fill="rgba(148,163,184,0.3)">${ch}</text>` : "";
+        kStrokes = []; kPts = []; if (kCtx) kCtx.clearRect(0, 0, kCanvas.width, kCanvas.height);
+      }
+
+      root.querySelectorAll(".kana-cell").forEach(btn => btn.addEventListener("click", () => {
+        speakJP(btn.dataset.ch);
+        updatePadChar(btn.dataset.ch, btn.dataset.ro);
+        switchKSub("pad");
+      }));
+
+      document.getElementById("kpad-speak").addEventListener("click", () => speakJP(curKana.ch));
+      document.getElementById("kpad-guide").addEventListener("click", e => {
+        guideOn = !guideOn;
+        e.target.classList.toggle("active", guideOn);
+        e.target.textContent = guideOn ? "Guide: ON" : "Guide: OFF";
+        document.getElementById("kpad-ghost").innerHTML = guideOn ? `<text x="54.5" y="78" text-anchor="middle" font-size="72" font-weight="700" fill="rgba(148,163,184,0.3)">${curKana.ch}</text>` : "";
+      });
+
+      function redrawK() {
+        if (!kCtx) return;
+        kCtx.clearRect(0, 0, kCanvas.width, kCanvas.height);
+        const draw = pts => {
+          if (!pts.length) return;
+          kCtx.lineCap = "round"; kCtx.lineJoin = "round"; kCtx.strokeStyle = "#1e293b"; kCtx.lineWidth = 9;
+          kCtx.beginPath(); kCtx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) kCtx.lineTo(pts[i].x, pts[i].y);
+          kCtx.stroke();
+        };
+        kStrokes.forEach(draw);
+        if (kPts.length) draw(kPts);
+      }
+      document.getElementById("kpad-undo").addEventListener("click", () => { kStrokes.pop(); redrawK(); });
+      document.getElementById("kpad-clear").addEventListener("click", () => { kStrokes = []; kPts = []; redrawK(); });
+
+      if (kCanvas) {
+        const pt = e => { const r = kCanvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (kCanvas.width / r.width), y: (e.clientY - r.top) * (kCanvas.height / r.height) }; };
+        const end = () => { if (!kDrawing) return; kDrawing = false; if (kPts.length) kStrokes.push(kPts); kPts = []; redrawK(); };
+        kCanvas.addEventListener("pointerdown", e => { e.preventDefault(); try { kCanvas.setPointerCapture(e.pointerId); } catch (_) {} kDrawing = true; kPts = [pt(e)]; redrawK(); });
+        kCanvas.addEventListener("pointermove", e => { if (!kDrawing) return; e.preventDefault(); kPts.push(pt(e)); redrawK(); });
+        kCanvas.addEventListener("pointerup", end);
+        kCanvas.addEventListener("pointerleave", end);
+        kCanvas.addEventListener("pointercancel", end);
+      }
+
+      // Quick Kana Quiz
+      const hPool = H_BASIC.filter(Boolean).map(s => s.split(":"));
+      const kPool = K_BASIC.filter(Boolean).map(s => s.split(":"));
+      let score = 0, streak = 0;
+
+      function nextQuiz() {
+        const mode = document.getElementById("kq-script").value;
+        const pool = mode === "hira" ? hPool : mode === "kata" ? kPool : hPool.concat(kPool);
+        const ans = pool[Math.floor(Math.random() * pool.length)];
+        const opts = [ans];
+        while (opts.length < 4) {
+          const cand = pool[Math.floor(Math.random() * pool.length)];
+          if (!opts.some(x => x[1] === cand[1])) opts.push(cand);
+        }
+        opts.sort(() => Math.random() - 0.5);
+        document.getElementById("kq-prompt").textContent = ans[0];
+        document.getElementById("kq-msg").textContent = "";
+        const wrap = document.getElementById("kq-opts");
+        wrap.innerHTML = opts.map(o => `<button type="button" class="quiz-opt" data-ro="${o[1]}">${o[1]}</button>`).join("");
+        wrap.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+          const ok = btn.dataset.ro === ans[1];
+          if (ok) { score++; streak++; btn.classList.add("correct"); document.getElementById("kq-msg").textContent = "✓ Correct!"; speakJP(ans[0]); }
+          else { streak = 0; btn.classList.add("wrong"); document.getElementById("kq-msg").textContent = `✕ Answer: ${ans[0]} = ${ans[1]}`; }
+          document.getElementById("kq-score").textContent = `Score: ${score} · Streak: ${streak}`;
+          setTimeout(nextQuiz, 750);
+        }));
+      }
+      document.getElementById("kq-script").addEventListener("change", nextQuiz);
+    }
+
+    function initN5WordsTab() {
+      const root = document.getElementById("panel-n5-words");
+      if (!root) return;
+      root.innerHTML = `
+        <div class="pattern-banner">
+          <strong>Quick Conjugation Reference:</strong>
+          Verbs Polite: <code>～ます / ～ません / ～ました / ～ませんでした</code> ·
+          Plain: <code>Dict / ～ない / ～た / ～なかった</code> ·
+          い-Adj: <code>～い / ～くない / ～かった / ～くなかった</code> ·
+          な-Adj: <code>～だ / ～じゃない / ～だった / ～じゃなかった</code>
+        </div>
+        <div class="sub-tabs" id="n5w-sub">
+          <button type="button" class="sub-tab-btn active" data-s="v">Verbs (${N5_VERBS.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="i">い-Adjectives (${N5_IADJ.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="n">な-Adjectives (${N5_NAADJ.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="a">Adverbs (${N5_ADV.length})</button>
+        </div>
+        <div class="toolbar">
+          <select id="n5w-g"><option value="all">All Groups (I, II, III)</option><option value="I">Group I</option><option value="II">Group II</option><option value="III">Group III</option></select>
+          <input id="n5w-q" type="text" placeholder="Search Japanese, reading, or English..." />
+          <span id="n5w-cnt" class="counter-pill">0 items</span>
+        </div>
+        <div id="n5w-body" class="table-card"></div>
+      `;
+      let sub = "v";
+      const gSel = document.getElementById("n5w-g"), qIn = document.getElementById("n5w-q"), body = document.getElementById("n5w-body"), cnt = document.getElementById("n5w-cnt");
+
+      function render() {
+        gSel.style.display = sub === "v" ? "inline-block" : "none";
+        const gv = gSel.value, q = qIn.value.trim().toLowerCase();
+        if (sub === "v") {
+          const r = N5_VERBS.filter(x => (gv === "all" || x[1] === gv) && (!q || x.some(c => String(c).toLowerCase().includes(q))));
+          cnt.textContent = `${r.length} Verbs`;
+          body.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>L / Gr</th><th>Polite (ます)</th><th>Meaning</th><th>Dict (+)</th><th>ない (−)</th><th>た (Past +)</th><th>て-Form</th><th>たい-Form</th></tr></thead><tbody>${r.map(v => `<tr><td><strong>L${v[0]} · ${v[1]}</strong></td><td class="jp" style="font-weight:700;">${v[2]}</td><td>${v[3]}</td><td class="jp">${v[4]}</td><td class="jp" style="color:var(--red);">${v[5]}</td><td class="jp">${v[6]}</td><td class="jp" style="color:var(--accent); font-weight:600;">${v[7]}</td><td class="jp">${v[8]}</td></tr>`).join("")}</tbody></table></div>`;
+        } else if (sub === "i" || sub === "n") {
+          const src = sub === "i" ? N5_IADJ : N5_NAADJ;
+          const r = src.filter(x => !q || x.some(c => String(c).toLowerCase().includes(q)));
+          cnt.textContent = `${r.length} Adjectives`;
+          body.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>Adjective</th><th>Meaning</th><th>Present (+)</th><th>Present (−)</th><th>Past (+)</th><th>Past (−)</th></tr></thead><tbody>${r.map(a => `<tr><td><strong>L${a[0]}</strong></td><td class="jp" style="font-weight:700;">${a[1]}</td><td>${a[2]}</td><td class="jp">${a[3]}</td><td class="jp" style="color:var(--red);">${a[4]}</td><td class="jp">${a[5]}</td><td class="jp" style="color:var(--red);">${a[6]}</td></tr>`).join("")}</tbody></table></div>`;
+        } else {
+          const r = N5_ADV.filter(x => !q || x.some(c => String(c).toLowerCase().includes(q)));
+          cnt.textContent = `${r.length} Adverbs`;
+          body.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>Adverb</th><th>Meaning</th><th>Example &amp; Usage</th></tr></thead><tbody>${r.map(a => `<tr><td><strong>L${a[0]}</strong></td><td class="jp" style="font-weight:700;">${a[1]}${a[4] ? '<span class="irreg-badge">Neg (−)</span>' : ''}</td><td>${a[2]}</td><td class="jp">${a[3]}</td></tr>`).join("")}</tbody></table></div>`;
+        }
+      }
+      root.querySelectorAll("#n5w-sub .sub-tab-btn").forEach(b => b.addEventListener("click", () => {
+        sub = b.dataset.s;
+        root.querySelectorAll("#n5w-sub .sub-tab-btn").forEach(x => x.classList.toggle("active", x === b));
+        render();
+      }));
+      gSel.addEventListener("change", render); qIn.addEventListener("input", render);
+      render();
+    }
+
+    function initN5ParticlesTab() {
+      const root = document.getElementById("panel-n5-particles");
+      if (!root) return;
+      root.innerHTML = `
+        <div class="traps-grid">
+          <div class="trap-card"><div class="trap-title">は vs. が</div><strong>は</strong> sets the overall topic; <strong>が</strong> marks new info, subjects of likes/abilities (好き/分かる), and subjects inside subordinate clauses.</div>
+          <div class="trap-card"><div class="trap-title">に vs. で (Location)</div><strong>に</strong> marks static existence (います/あります) or destination; <strong>で</strong> marks where an active action takes place (勉強します).</div>
+          <div class="trap-card"><div class="trap-title">に vs. を (Motion)</div><strong>に</strong> marks the target/destination (電車に乗る); <strong>を</strong> marks the space passed through (公園を散歩する / 橋を渡る).</div>
+        </div>
+        <div class="toolbar">
+          <select id="n5p-r"><option value="all">All N5 Lessons (17 Particles)</option><option value="1-10">Lessons 1–10</option><option value="11-19">Lessons 11–19</option><option value="20-25">Lessons 20–25</option></select>
+          <input id="n5p-q" type="text" placeholder="Search particle, rule, or example..." />
+          <span id="n5p-cnt" class="counter-pill">17 Particles</span>
+        </div>
+        <div id="n5p-grid" class="particles-grid"></div>
+      `;
+      const rSel = document.getElementById("n5p-r"), qIn = document.getElementById("n5p-q"), grid = document.getElementById("n5p-grid"), cnt = document.getElementById("n5p-cnt");
+      function render() {
+        const rv = rSel.value, q = qIn.value.trim().toLowerCase();
+        const m = N5_PARTICLES.filter(p => (rv === "all" || p[2] === rv) && (!q || p.some(c => c.toLowerCase().includes(q))));
+        cnt.textContent = `${m.length} Particles`;
+        grid.innerHTML = m.map(p => `<div class="particle-card"><div class="particle-head"><span class="particle-char jp">${p[0]}</span><span class="badge">${p[1]}</span></div><div class="particle-rule">${p[3]}</div><div class="particle-ex jp">${p[4]}</div></div>`).join("");
+      }
+      rSel.addEventListener("change", render); qIn.addEventListener("input", render);
+      render();
+    }
+
+    function initN4WordsTab() {
+      const root = document.getElementById("panel-n4-words");
+      if (!root) return;
+      root.innerHTML = `
+        <div class="sub-tabs" id="n4w-sub">
+          <button type="button" class="sub-tab-btn active" data-s="v">N4 Verbs (${N4_VERBS.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="i">N4 い-Adj (${N4_IADJ.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="n">N4 な-Adj (${N4_NAADJ.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="a">N4 Adverbs (${N4_ADV.length})</button>
+          <button type="button" class="sub-tab-btn" data-s="rules">Rules &amp; Pairs</button>
+          <button type="button" class="sub-tab-btn" data-s="keigo">L49/50 Keigo</button>
+        </div>
+        <div id="n4w-bar" class="toolbar">
+          <select id="n4w-g"><option value="all">All Groups (I, II, III)</option><option value="I">Group I</option><option value="II">Group II</option><option value="III">Group III</option></select>
+          <input id="n4w-q" type="text" placeholder="Search N4 Japanese, reading, or English..." />
+          <span id="n4w-cnt" class="counter-pill">0 items</span>
+        </div>
+        <div id="n4w-body"></div>
+      `;
+      let sub = "v";
+      const bar = document.getElementById("n4w-bar"), gSel = document.getElementById("n4w-g"), qIn = document.getElementById("n4w-q"), body = document.getElementById("n4w-body"), cnt = document.getElementById("n4w-cnt");
+
+      function render() {
+        const isStatic = sub === "rules" || sub === "keigo";
+        bar.style.display = isStatic ? "none" : "flex";
+        gSel.style.display = sub === "v" ? "inline-block" : "none";
+        const gv = gSel.value, q = qIn.value.trim().toLowerCase();
+
+        if (sub === "v") {
+          const r = N4_VERBS.filter(x => (gv === "all" || x[1] === gv) && (!q || x.some(c => String(c).toLowerCase().includes(q))));
+          cnt.textContent = `${r.length} N4 Verbs`;
+          body.innerHTML = `<div class="table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>L / Gr</th><th>Polite (ます)</th><th>Meaning</th><th>Potential</th><th>Volitional</th><th>Passive</th><th>Causative</th><th>ば-Form</th></tr></thead><tbody>${r.map(v => `<tr><td><strong>L${v[0]} · ${v[1]}</strong></td><td class="jp" style="font-weight:700;">${v[2]}</td><td>${v[3]}</td><td class="jp" style="color:var(--accent); font-weight:600;">${v[4]}</td><td class="jp">${v[5]}</td><td class="jp">${v[6]}</td><td class="jp" style="color:var(--red);">${v[7]}</td><td class="jp">${v[8]}</td></tr>`).join("")}</tbody></table></div></div>`;
+        } else if (sub === "i") {
+          const r = N4_IADJ.filter(x => !q || x.some(c => String(c).toLowerCase().includes(q)));
+          cnt.textContent = `${r.length} N4 い-Adj`;
+          body.innerHTML = `<div class="table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>い-Adj</th><th>Meaning</th><th>Present (−)</th><th>Past (+)</th><th>ば-Form (If)</th><th>～そう (Looks)</th></tr></thead><tbody>${r.map(a => `<tr><td><strong>L${a[0]}</strong></td><td class="jp" style="font-weight:700;">${a[1]}</td><td>${a[2]}</td><td class="jp" style="color:var(--red);">${a[3]}</td><td class="jp">${a[4]}</td><td class="jp" style="color:var(--accent); font-weight:600;">${a[5]}</td><td class="jp">${a[6]}</td></tr>`).join("")}</tbody></table></div></div>`;
+        } else if (sub === "n") {
+          const r = N4_NAADJ.filter(x => !q || x.some(c => String(c).toLowerCase().includes(q)));
+          cnt.textContent = `${r.length} N4 な-Adj`;
+          body.innerHTML = `<div class="table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>な-Adj</th><th>Meaning</th><th>Present (−)</th><th>Past (+)</th><th>～なら (If)</th><th>～なので</th></tr></thead><tbody>${r.map(a => `<tr><td><strong>L${a[0]}</strong></td><td class="jp" style="font-weight:700;">${a[1]}</td><td>${a[2]}</td><td class="jp" style="color:var(--red);">${a[3]}</td><td class="jp">${a[4]}</td><td class="jp" style="color:var(--accent); font-weight:600;">${a[5]}</td><td class="jp">${a[6]}</td></tr>`).join("")}</tbody></table></div></div>`;
+        } else if (sub === "a") {
+          const r = N4_ADV.filter(x => !q || x.some(c => String(c).toLowerCase().includes(q)));
+          cnt.textContent = `${r.length} N4 Adverbs`;
+          body.innerHTML = `<div class="table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Lesson</th><th>Adverb</th><th>Meaning</th><th>Example &amp; Usage</th></tr></thead><tbody>${r.map(a => `<tr><td><strong>L${a[0]}</strong></td><td class="jp" style="font-weight:700;">${a[1]}${a[4] ? '<span class="irreg-badge">Often (−)</span>' : ''}</td><td>${a[2]}</td><td class="jp">${a[3]}</td></tr>`).join("")}</tbody></table></div></div>`;
+        } else if (sub === "rules") {
+          body.innerHTML = `
+            <div class="table-card"><div class="unit-header" style="border-radius:0;"><span>N4 Verb Conjugation Rules</span></div><div class="table-scroll"><table class="data-table">
+              <thead><tr><th>Form</th><th>Group I (u-verbs)</th><th>Group II (ru-verbs)</th><th>Group III (する / 来る)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Potential (L27)</strong></td><td class="jp">u → e + る (書く→書ける)</td><td class="jp">る → られる (食べる→食べられる)</td><td class="jp">できる / 来られる (こられる)</td></tr>
+                <tr><td><strong>Volitional (L31)</strong></td><td class="jp">u → o + う (行く→行こう)</td><td class="jp">る → よう (食べる→食べよう)</td><td class="jp">しよう / 来よう (こよう)</td></tr>
+                <tr><td><strong>Imperative (L33)</strong></td><td class="jp">u → e (行く→行け)</td><td class="jp">る → ろ (食べる→食べろ)</td><td class="jp">しろ / 来い (こい)</td></tr>
+                <tr><td><strong>ば-Conditional (L35)</strong></td><td class="jp">u → e + ば (行く→行けば)</td><td class="jp">る → れば (食べる→食べれば)</td><td class="jp">すれば / 来れば (くれば)</td></tr>
+                <tr><td><strong>Passive (L37)</strong></td><td class="jp">u → a + れる (書く→書かれる)</td><td class="jp">る → られる (食べる→食べられる)</td><td class="jp">される / 来られる (こられる)</td></tr>
+                <tr><td><strong>Causative (L48)</strong></td><td class="jp">u → a + せる (行く→行かせる)</td><td class="jp">る → させる (食べる→食べさせる)</td><td class="jp">させる / 来させる (こさせる)</td></tr>
+              </tbody>
+            </table></div></div>
+            <div class="table-card"><div class="unit-header" style="border-radius:0;"><span>Essential Transitive (を) vs. Intransitive (が) Pairs</span></div><div class="table-scroll"><table class="data-table">
+              <thead><tr><th>Meaning</th><th>Transitive (Someone does · を)</th><th>Intransitive (Happens itself · が)</th></tr></thead>
+              <tbody>
+                <tr><td>Open</td><td class="jp">開ける (あける)</td><td class="jp">開く (あく)</td></tr>
+                <tr><td>Close</td><td class="jp">閉める (しめる)</td><td class="jp">閉まる (しまる)</td></tr>
+                <tr><td>Turn on / off</td><td class="jp">つける / 消す</td><td class="jp">つく / 消える</td></tr>
+                <tr><td>Break</td><td class="jp">壊す (こわす)</td><td class="jp">壊れる (こわれる)</td></tr>
+                <tr><td>Begin / End</td><td class="jp">始める / 終える</td><td class="jp">始まる / 終わる</td></tr>
+                <tr><td>Change</td><td class="jp">変える (かえる)</td><td class="jp">変わる (かわる)</td></tr>
+              </tbody>
+            </table></div></div>`;
+        } else {
+          body.innerHTML = `<div class="table-card"><div class="unit-header" style="border-radius:0;"><span>L49 &amp; L50 Honorific (尊敬語) &amp; Humble (謙譲語) Keigo Master Table</span></div><div class="table-scroll"><table class="data-table">
+            <thead><tr><th>Plain / Polite</th><th>Honorific (L49 · For Superiors)</th><th>Humble (L50 · For Yourself)</th></tr></thead>
+            <tbody>
+              <tr><td class="jp">行きます / 来ます</td><td class="jp" style="color:var(--accent); font-weight:700;">いらっしゃいます</td><td class="jp" style="color:var(--red); font-weight:700;">参ります (まいります)</td></tr>
+              <tr><td class="jp">います (be)</td><td class="jp" style="color:var(--accent); font-weight:700;">いらっしゃいます</td><td class="jp" style="color:var(--red); font-weight:700;">おります</td></tr>
+              <tr><td class="jp">食べます / 飲みます</td><td class="jp" style="color:var(--accent); font-weight:700;">召し上がります (めしあがります)</td><td class="jp" style="color:var(--red); font-weight:700;">いただきます</td></tr>
+              <tr><td class="jp">言います (say)</td><td class="jp" style="color:var(--accent); font-weight:700;">おっしゃいます</td><td class="jp" style="color:var(--red); font-weight:700;">申します (もうします)</td></tr>
+              <tr><td class="jp">します (do)</td><td class="jp" style="color:var(--accent); font-weight:700;">なさいます</td><td class="jp" style="color:var(--red); font-weight:700;">いたします</td></tr>
+              <tr><td class="jp">見ます (see)</td><td class="jp" style="color:var(--accent); font-weight:700;">ご覧になります (ごらんに〜)</td><td class="jp" style="color:var(--red); font-weight:700;">拝見します (はいけんします)</td></tr>
+              <tr><td class="jp">知っています (know)</td><td class="jp" style="color:var(--accent); font-weight:700;">ご存じです (ごぞんじです)</td><td class="jp" style="color:var(--red); font-weight:700;">存じております (ぞんじて〜)</td></tr>
+              <tr><td class="jp">聞きます / 訪問します</td><td class="jp">—</td><td class="jp" style="color:var(--red); font-weight:700;">伺います (うかがいます)</td></tr>
+            </tbody>
+          </table></div></div>`;
+        }
+      }
+
+      root.querySelectorAll("#n4w-sub .sub-tab-btn").forEach(b => b.addEventListener("click", () => {
+        sub = b.dataset.s;
+        root.querySelectorAll("#n4w-sub .sub-tab-btn").forEach(x => x.classList.toggle("active", x === b));
+        render();
+      }));
+      gSel.addEventListener("change", render); qIn.addEventListener("input", render);
+      render();
+    }
+
+    function initN4ParticlesTab() {
+      const root = document.getElementById("panel-n4-particles");
+      if (!root) return;
+      root.innerHTML = `
+        <div class="toolbar">
+          <input id="n4p-q" type="text" placeholder="Search N4 particles & connectors (e.g. しか, のに, ので, ば, はず)..." />
+          <span id="n4p-cnt" class="counter-pill">${N4_PARTICLES.length} N4 Particles</span>
+        </div>
+        <div id="n4p-grid" class="particles-grid"></div>
+      `;
+      const qIn = document.getElementById("n4p-q"), grid = document.getElementById("n4p-grid"), cnt = document.getElementById("n4p-cnt");
+      function render() {
+        const q = qIn.value.trim().toLowerCase();
+        const m = N4_PARTICLES.filter(p => !q || p.some(c => c.toLowerCase().includes(q)));
+        cnt.textContent = `${m.length} N4 Particles`;
+        grid.innerHTML = m.map(p => `<div class="particle-card"><div class="particle-head"><span class="particle-char jp">${p[0]}</span><span class="badge">${p[1]}</span></div><div class="particle-rule">${p[2]}</div><div class="particle-ex jp">${p[3]}</div></div>`).join("");
+      }
+      qIn.addEventListener("input", render);
+      render();
+    }
+
+    // =========================================================================
+    // 6. LAZY TAB CONTROLLER & LEVEL SWITCHER
+    // =========================================================================
+    const initialized = new Set();
+    let lastN5 = "kana", lastN4 = "n4-kanji";
+
+    const TAB_INIT_MAP = {
+      "kana": initKanaTab,
+      "n5-kanji": () => createKanjiStudio("panel-n5-kanji", N5_KANJI, N5_UNIT_TITLES, "n5k"),
+      "n5-vocab": () => createVocabTab("panel-n5-vocab", N5_VOCAB, 1, 25, "n5v"),
+      "n5-jukugo": () => createJukugoTab("panel-n5-jukugo", N5_JUKUGO_THEMES, "n5j"),
+      "n5-words": initN5WordsTab,
+      "n5-particles": initN5ParticlesTab,
+      "n5-counters": () => createCountersTab("panel-n5-counters", N5_COUNTERS, [["gen","General, People & Age"],["obj","Objects & Animals"],["place","Floors & Frequency"],["time","Time, Duration & Dates"]], "n5c"),
+      "n5-grammar": () => createGrammarTab("panel-n5-grammar", N5_GRAMMAR, [["1-5","Lessons 1–5"],["6-10","Lessons 6–10"],["11-15","Lessons 11–15"],["16-19","Lessons 16–19"],["20-25","Lessons 20–25"]], "n5g"),
+      "n4-kanji": () => createKanjiStudio("panel-n4-kanji", N4_KANJI, N4_UNIT_TITLES, "n4k"),
+      "n4-vocab": () => createVocabTab("panel-n4-vocab", N4_VOCAB, 26, 50, "n4v"),
+      "n4-jukugo": () => createJukugoTab("panel-n4-jukugo", N4_JUKUGO_THEMES, "n4j"),
+      "n4-words": initN4WordsTab,
+      "n4-particles": initN4ParticlesTab,
+      "n4-counters": () => createCountersTab("panel-n4-counters", N4_COUNTERS, [["items","Books, Drinks, Clothes & Footwear"],["objects","Small Objects, Houses & Mail"],["living","Animals & Polite People"],["order","Numbers & Degrees"]], "n4c"),
+      "n4-grammar": () => createGrammarTab("panel-n4-grammar", N4_GRAMMAR, [["26-30","Lessons 26–30"],["31-35","Lessons 31–35"],["36-40","Lessons 36–40"],["41-45","Lessons 41–45"],["46-50","Lessons 46–50"]], "n4g")
+    };
+
+    function activateTab(tabId) {
+      if (tabId.startsWith("n4-")) lastN4 = tabId;
+      else lastN5 = tabId;
+
+      // Update active state on tab buttons
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+
+      // Show only the selected panel
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `panel-${tabId}`);
+      });
+
+      // Lazy-initialize the tab once on first visit
+      if (!initialized.has(tabId) && typeof TAB_INIT_MAP[tabId] === "function") {
+        initialized.add(tabId);
+        try {
+          TAB_INIT_MAP[tabId]();
+        } catch (err) {
+          console.error(`Failed to initialize tab "${tabId}":`, err);
+          const panel = document.getElementById(`panel-${tabId}`);
+          if (panel) {
+            panel.innerHTML = `<div class="empty-state">Error loading this section. Please refresh and try again.</div>`;
+          }
+        }
+      }
+    }
+
+    function switchLevel(level) {
+      const isN4 = level === "n4";
+      document.body.classList.toggle("mode-n4", isN4);
+
+      const navN5 = document.getElementById("nav-n5");
+      const navN4 = document.getElementById("nav-n4");
+      const btnN5 = document.getElementById("btn-level-n5");
+      const btnN4 = document.getElementById("btn-level-n4");
+      const logo = document.getElementById("brand-logo");
+      const sub = document.getElementById("brand-sub");
+
+      if (navN5) navN5.style.display = isN4 ? "none" : "flex";
+      if (navN4) navN4.style.display = isN4 ? "flex" : "none";
+      if (btnN5) btnN5.className = isN4 ? "level-btn" : "level-btn active-n5";
+      if (btnN4) btnN4.className = isN4 ? "level-btn active-n4" : "level-btn";
+      if (logo) logo.textContent = isN4 ? "N4" : "漢";
+      if (sub) {
+        sub.textContent = isN4
+          ? "JLPT N4 (Lessons 26–50): 100 Kanji Studio · Vocabulary · Jukugo · Verbs/Adj/Keigo · Particles · Counters · Grammar"
+          : "JLPT N5 (Lessons 1–25): Kana · 220 Kanji · Vocabulary · Jukugo · Verbs/Adj/Adv · Particles · Counters · Grammar";
+      }
+
+      activateTab(isN4 ? lastN4 : lastN5);
+    }
+
+    // Bind navigation and header controls
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab) activateTab(btn.dataset.tab);
+      });
+    });
+
+    const btnLevelN5 = document.getElementById("btn-level-n5");
+    const btnLevelN4 = document.getElementById("btn-level-n4");
+    const btnPrint = document.getElementById("btn-print");
+
+    if (btnLevelN5) btnLevelN5.addEventListener("click", () => switchLevel("n5"));
+    if (btnLevelN4) btnLevelN4.addEventListener("click", () => switchLevel("n4"));
+    if (btnPrint) btnPrint.addEventListener("click", () => window.print());
+
+    // Initialize default landing tab
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", async () => {
+        // When the database/API has been seeded, use the API dataset; keep the embedded original as offline fallback.
+        if (window.studyApi && typeof window.studyApi.loadCatalog === "function") {
+          try {
+            const catalog = await window.studyApi.loadCatalog();
+            const map = {
+              N5_UNIT_TITLES:v=>N5_UNIT_TITLES=v, N5_KANJI:v=>N5_KANJI=v, N5_VOCAB:v=>N5_VOCAB=v, N5_JUKUGO_THEMES:v=>N5_JUKUGO_THEMES=v, N5_VERBS:v=>N5_VERBS=v, N5_IADJ:v=>N5_IADJ=v, N5_NAADJ:v=>N5_NAADJ=v, N5_ADV:v=>N5_ADV=v, N5_PARTICLES:v=>N5_PARTICLES=v, N5_COUNTERS:v=>N5_COUNTERS=v, N5_GRAMMAR:v=>N5_GRAMMAR=v,
+              N4_UNIT_TITLES:v=>N4_UNIT_TITLES=v, N4_KANJI:v=>N4_KANJI=v, N4_VOCAB:v=>N4_VOCAB=v, N4_JUKUGO_THEMES:v=>N4_JUKUGO_THEMES=v, N4_VERBS:v=>N4_VERBS=v, N4_IADJ:v=>N4_IADJ=v, N4_NAADJ:v=>N4_NAADJ=v, N4_ADV:v=>N4_ADV=v, N4_PARTICLES:v=>N4_PARTICLES=v, N4_COUNTERS:v=>N4_COUNTERS=v, N4_GRAMMAR:v=>N4_GRAMMAR=v
+            };
+            for (const [name, setter] of Object.entries(map)) if (Array.isArray(catalog[name]) && catalog[name].length) setter(catalog[name]);
+          } catch (error) { console.warn("API content unavailable; using embedded study data.", error); }
+        }
+        switchLevel("n5");
+      });
+    } else {
+      switchLevel("n5");
+    }
+  })();
+  </script>
+  <script src="./assets/api-client.js"></script>
+</body>
+</html>
