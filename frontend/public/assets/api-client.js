@@ -21,7 +21,7 @@
 
   const API_BASE =
     window.STUDY_API_BASE ||
-    `${window.location.protocol}//${window.location.hostname}:5000/api`;
+    "/api";
 
   let token = localStorage.getItem("studyHubToken") || "";
   let currentUser = null;
