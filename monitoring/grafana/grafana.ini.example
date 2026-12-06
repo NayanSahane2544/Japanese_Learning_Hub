@@ -1,0 +1,9 @@
+[smtp]
+enabled = true
+host = smtp.gmail.com:587
+user = YOUR_GMAIL@gmail.com
+password = YOUR_GMAIL_APP_PASSWORD
+skip_verify = false
+from_address = YOUR_GMAIL@gmail.com
+from_name = Grafana Alerts
+startTLS_policy = MandatoryStartTLS
