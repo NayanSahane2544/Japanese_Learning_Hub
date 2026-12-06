@@ -441,51 +441,51 @@ The following images are the original screenshots from the project implementatio
 
 ### 1. AWS EC2 Instance
 
-![AWS EC2 Instance](screenshots/EC2%20instance.png)
+![AWS EC2 Instance](screenshot/EC2%20instance.png)
 
 ### 2. Docker Container Deployment
 
-![Docker Container Deployment](screenshots/Dockercontainer.png)
+![Docker Container Deployment](screenshot/Dockercontainer.png)
 
 ### 3. Container Monitoring with cAdvisor
 
-![Container Monitoring](screenshots/Container_monitoring.png)
+![Container Monitoring](screenshot/Container_monitoring.png)
 
 ### 4. GitHub Webhook Integration
 
-![GitHub Webhook](screenshots/GithubWebhook.png)
+![GitHub Webhook](screenshot/GithubWebhook.png)
 
 ### 5. EC2 Instance Monitoring
 
-![Instance Monitoring](screenshots/InstanceMonitoring.png)
+![Instance Monitoring](screenshot/InstanceMonitoring.png)
 
 ### 6. Jenkins CI/CD Pipeline
 
-![Jenkins CI CD](screenshots/JenkinsCICd.png)
+![Jenkins CI CD](screenshot/JenkinsCICd.png)
 
 ### 7. Live Japanese Learning Hub Authentication
 
-![Live Application Authentication](screenshots/LiveApplicationAuth.png)
+![Live Application Authentication](screenshot/LiveApplicationAuth.png)
 
 ### 8. Live Application Working
 
-![Live Application Working](screenshots/LiveApplicationWork.png)
+![Live Application Working](screenshot/LiveApplicationWork.png)
 
 ### 9. Grafana Monitoring Dashboard
 
-![Grafana Monitoring](screenshots/Monitoring.png)
+![Grafana Monitoring](screenshot/Monitoring.png)
 
 ### 10. Grafana Notification and Alerting
 
-![Grafana Notification and Alerting](screenshots/NotificationAndAlerting.png)
+![Grafana Notification and Alerting](screenshot/NotificationAndAlerting.png)
 
 ### 11. Prometheus Targets
 
-![Prometheus Targets](screenshots/Prometheus_Target.png)
+![Prometheus Targets](screenshot/Prometheus_Target.png)
 
 ### 12. AWS Security Group Configuration
 
-![AWS Security Group](screenshots/Security%20Group.png)
+![AWS Security Group](screenshot/Security%20Group.png)
 
 ---
 
