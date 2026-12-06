@@ -61,7 +61,7 @@ The application is hosted on AWS EC2 Ubuntu. Docker Compose manages the applicat
 
 ### Architecture Diagram
 
-![Japanese Learning Hub AWS Architecture](docs/Japanese%20Learning%20Hub%20AWS%20Architecture.png)
+![Japanese Learning Hub AWS Architecture](screenshot/Japanese%20Learning%20Hub%20AWS%20Architecture.png)
 
 ### Application Workflow
 
