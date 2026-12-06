@@ -1,84 +1,86 @@
 # 🇯🇵 Japanese Learning Hub
-### Cloud Deployment | Docker | Jenkins CI/CD | Prometheus | Grafana
+### AWS EC2 | Docker | Jenkins CI/CD | Prometheus | Grafana
 
-A Japanese language learning platform deployed on **AWS EC2** using Docker Compose, automated with **Jenkins CI/CD**, and monitored using **Prometheus, Node Exporter, cAdvisor, and Grafana**.
+A Japanese language learning platform deployed on AWS EC2 using Docker Compose, automated through Jenkins CI/CD, and monitored using Prometheus, Node Exporter, cAdvisor, and Grafana.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AWS-EC2-orange?logo=amazonaws" alt="AWS EC2"/>
-  <img src="https://img.shields.io/badge/Docker-Compose-blue?logo=docker" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Jenkins-CI%2FCD-red?logo=jenkins" alt="Jenkins"/>
-  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" alt="Prometheus"/>
-  <img src="https://img.shields.io/badge/Grafana-Dashboard-orange?logo=grafana" alt="Grafana"/>
-  <img src="https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/AWS-EC2-orange?logo=amazonaws" />
+  <img src="https://img.shields.io/badge/Docker-Compose-blue?logo=docker" />
+  <img src="https://img.shields.io/badge/Jenkins-CI%2FCD-red?logo=jenkins" />
+  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" />
+  <img src="https://img.shields.io/badge/Grafana-Dashboard-orange?logo=grafana" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb" />
 </p>
 
 ---
 
 ## 📌 Project Overview
 
-Japanese Learning Hub is a web-based platform designed to support Japanese language learning. The project is deployed on an AWS EC2 Ubuntu server with a containerized application architecture.
+Japanese Learning Hub is a web-based Japanese language learning platform deployed on an AWS EC2 Ubuntu server.
 
-The application uses Docker Compose to manage the frontend, backend, and database. Jenkins automates the application deployment pipeline, while Prometheus and Grafana provide infrastructure monitoring and visualization.
+This project demonstrates practical Cloud and DevOps implementation, including application containerization, automated deployment, CI/CD integration, infrastructure monitoring, and container monitoring.
+
+The application uses Docker Compose to manage the frontend, backend, and MongoDB services. Jenkins automates the application deployment pipeline, while Prometheus and Grafana provide infrastructure monitoring and visualization.
 
 ### 🎯 Project Objectives
 
 - Deploy a web application on AWS EC2.
 - Containerize application services using Docker.
-- Manage multiple services with Docker Compose.
+- Manage multiple services using Docker Compose.
 - Configure Nginx as a frontend web server and API reverse proxy.
 - Automate deployment using Jenkins CI/CD.
 - Integrate GitHub Webhooks with Jenkins.
 - Monitor EC2 infrastructure and Docker containers.
-- Visualize metrics through Grafana dashboards.
+- Visualize monitoring metrics using Grafana.
+- Configure email notifications through Grafana Alerting.
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Cloud | AWS EC2 |
+| Cloud Platform | AWS EC2 |
 | Operating System | Ubuntu Linux |
 | Version Control | Git, GitHub |
 | Containerization | Docker |
-| Container Orchestration | Docker Compose |
-| Web Server / Reverse Proxy | Nginx |
+| Container Management | Docker Compose |
+| Web Server | Nginx |
 | Backend | Node.js |
 | Database | MongoDB 7 |
 | CI/CD | Jenkins |
 | Infrastructure Monitoring | Prometheus |
 | Host Metrics | Node Exporter |
-| Container Metrics | cAdvisor |
+| Container Monitoring | cAdvisor |
 | Visualization | Grafana |
-| Automation | Jenkinsfile, GitHub Webhooks |
+| Alerting | Grafana Alerting, Email Notifications |
 
 ---
 
 ## 🏗️ System Architecture
 
-The application is hosted on AWS EC2. Docker Compose manages the application containers, while Jenkins runs on the EC2 host and automates deployment.
+The application is hosted on AWS EC2 Ubuntu. Docker Compose manages the application containers, Jenkins automates deployment, and Prometheus and Grafana monitor the infrastructure.
 
-Prometheus, Node Exporter, and Grafana are installed as host services. cAdvisor provides Docker container metrics.
+### Architecture Diagram
 
-![Japanese Learning Hub System Architecture](architecture/system-architecture.png)
+![Japanese Learning Hub Architecture](architecture-diagram/Japanese%20Learning%20Hub%20Architecture%20Diagram.png)
 
-### Application and CI/CD Flow
+### Application Workflow
 
 1. Developer pushes code to GitHub.
 2. GitHub Webhook sends a notification to Jenkins.
 3. Jenkins checks out the latest source code.
 4. Jenkins validates the Docker Compose configuration.
-5. Jenkins builds the application Docker images.
+5. Jenkins builds the Docker images.
 6. Jenkins deploys the application using Docker Compose.
 7. Jenkins performs an application health check.
-8. Users access the application through Nginx.
+8. Users access the application through Nginx on port 80.
 
-### Monitoring Flow
+### Monitoring Workflow
 
-- Node Exporter exposes EC2 host metrics.
+- Node Exporter exposes Linux host metrics.
 - Prometheus collects configured metrics.
-- cAdvisor provides container-level metrics.
-- Grafana visualizes metrics using dashboards and PromQL queries.
-
-> Note: Prometheus scrape targets should be verified before claiming that a particular exporter is actively integrated.
+- cAdvisor provides Docker container metrics.
+- Grafana visualizes monitoring data.
+- Grafana Alerting sends email notifications based on configured alerting rules.
 
 ---
 
@@ -89,28 +91,29 @@ The application is deployed on an Ubuntu EC2 instance.
 ### Infrastructure Components
 
 - AWS EC2 Ubuntu instance
-- Security Groups
+- AWS Security Groups
 - Docker Engine
 - Docker Compose
 - Jenkins
 - Prometheus
 - Node Exporter
 - Grafana
+- cAdvisor
 
 ### Application Access
 
-The application is served through the EC2 public HTTP endpoint on port 80.
+```text
+http://YOUR-EC2-PUBLIC-IP/
+```
 
-`http://YOUR-EC2-PUBLIC-IP/`
+Replace the placeholder with your current EC2 public IP.
 
-Replace the placeholder with your current EC2 public IP. The IP may change if you do not use an Elastic IP.
-
-### AWS Security Group Ports
+### AWS Security Group Configuration
 
 | Port | Service | Recommended Access |
 |---|---|---|
 | 22 | SSH | Trusted IP only |
-| 80 | Nginx / Application | Public, if required |
+| 80 | Nginx / Web Application | Public, if required |
 | 8080 | Jenkins | Trusted IP / VPN |
 | 3000 | Grafana | Trusted IP / VPN |
 | 9090 | Prometheus | Local / Private only |
@@ -119,13 +122,13 @@ Replace the placeholder with your current EC2 public IP. The IP may change if yo
 | 5000 | Backend API | Internal Docker network |
 | 27017 | MongoDB | Internal Docker network |
 
-Do not expose database or monitoring endpoints publicly without a specific security requirement.
+Never expose database credentials or internal monitoring endpoints publicly without a specific security requirement.
 
 ---
 
 ## 🐳 Docker and Docker Compose
 
-The application uses Docker Compose to manage three main application services.
+Docker Compose is used to manage the main application services.
 
 | Service | Container | Purpose |
 |---|---|---|
@@ -161,13 +164,13 @@ Check Compose services:
 docker compose ps
 ```
 
-Build and start application:
+Build and start the application:
 
 ```bash
 docker compose up -d --build
 ```
 
-View logs:
+View application logs:
 
 ```bash
 docker compose logs -f
@@ -191,7 +194,7 @@ Stop services:
 docker compose down
 ```
 
-> Avoid `docker compose down -v` during normal deployments because it removes named volumes and can delete persistent database data.
+**Note:** Avoid `docker compose down -v` during normal deployment because it removes named volumes and may delete persistent database data.
 
 ---
 
@@ -201,7 +204,7 @@ Jenkins automates application building, deployment, and health verification.
 
 **Jenkins Job:** `Japanese-Learning-Hub-CI-CD`
 
-**Pipeline Source:** GitHub repository  
+**Source Repository:** GitHub  
 **Pipeline File:** `Jenkinsfile`
 
 ### Pipeline Stages
@@ -243,9 +246,7 @@ Jenkins Pipeline
 Application Running on AWS EC2
 ```
 
-### Health Check
-
-The backend health endpoint is:
+### Application Health Check
 
 ```bash
 curl http://localhost/api/health
@@ -260,17 +261,17 @@ Expected response:
 }
 ```
 
-Jenkins Build #4 completed with all six displayed pipeline stages successful.
+Jenkins Build #4 showed all six pipeline stages successful.
 
-A successful GitHub webhook ping was also observed. Verify a real push-triggered Jenkins build separately through its build cause and console output.
+The initial GitHub webhook ping delivery was also successful. A real push-triggered build should be verified separately through Jenkins build cause and console output.
 
 ---
 
-## 🔔 GitHub Webhook Integration
+## 🔗 GitHub Webhook Integration
 
-GitHub Webhooks connect the source repository to Jenkins.
+GitHub Webhooks connect the source repository with Jenkins.
 
-**Webhook endpoint pattern:**
+**Webhook URL pattern:**
 
 ```text
 http://YOUR-EC2-PUBLIC-IP:8080/github-webhook/
@@ -283,7 +284,7 @@ Configuration:
 - Active: Enabled
 - Jenkins trigger: GitHub hook trigger for GITScm polling
 
-The initial webhook ping delivery was successful.
+A successful initial ping delivery was observed during setup.
 
 ---
 
@@ -302,19 +303,19 @@ The EC2 infrastructure and Docker environment are monitored using Prometheus, No
 
 ### Prometheus Configuration
 
-The host configuration file is:
+The active host configuration is maintained at:
 
 ```text
 /etc/prometheus/prometheus.yml
 ```
 
-Repository copy:
+Repository configuration copy:
 
 ```text
 monitoring/prometheus/prometheus.yml
 ```
 
-Example configured scrape targets:
+Example scrape configuration:
 
 ```yaml
 scrape_configs:
@@ -327,39 +328,33 @@ scrape_configs:
       - targets: ['localhost:9100']
 ```
 
-If cAdvisor is configured as a Prometheus scrape target, add its target according to the actual host port and verify it in Prometheus before using its metrics.
+Verify cAdvisor's Prometheus scrape target separately before relying on its metrics.
 
 ### Useful Prometheus Commands
-
-Check Prometheus:
 
 ```bash
 sudo systemctl status prometheus
 ```
 
-Check Node Exporter:
-
 ```bash
 sudo systemctl status prometheus-node-exporter
 ```
-
-Check Prometheus health:
 
 ```bash
 curl -I http://localhost:9090/-/healthy
 ```
 
-Check Node Exporter metrics:
-
 ```bash
-curl http://localhost:9100/metrics
+curl -s http://localhost:9090/api/v1/targets
 ```
 
 ---
 
 ## 📈 Grafana Dashboard and PromQL
 
-Grafana is connected to Prometheus using:
+Grafana is configured to use Prometheus as its data source.
+
+**Prometheus Data Source URL:**
 
 ```text
 http://localhost:9090
@@ -408,7 +403,7 @@ time() - node_boot_time_seconds
 
 ### Docker Container CPU Usage
 
-Example query for cAdvisor metrics when the corresponding labels are available:
+Example query when the corresponding cAdvisor metrics and labels are available:
 
 ```promql
 sum by (container_label_com_docker_compose_service) (
@@ -427,9 +422,9 @@ Grafana Alerting was configured to send email notifications.
 
 ### Alerting Workflow
 
-1. Configure the SMTP settings.
+1. Configure SMTP settings.
 2. Create an email contact point.
-3. Test the email notification.
+3. Test email notifications.
 4. Configure an alert rule.
 5. Define alert conditions and evaluation settings.
 6. Connect the alert rule to a notification policy.
@@ -440,57 +435,57 @@ A Grafana email contact-point test notification was successfully observed.
 
 ---
 
-## 📸 Project Screenshots
+## 📸 Project Implementation Screenshots
 
-The following sections contain the 12 original project screenshots.
+The following images are the original screenshots from the project implementation.
 
 ### 1. AWS EC2 Instance
 
-![AWS EC2 Instance](screenshots/01-ec2-instance.png)
+![AWS EC2 Instance](screenshots/EC2%20instance.png)
 
-### 2. Docker Containers
+### 2. Docker Container Deployment
 
-![Docker Containers](screenshots/02-docker-containers.png)
+![Docker Container Deployment](screenshots/Dockercontainer.png)
 
-### 3. cAdvisor Container Monitoring
+### 3. Container Monitoring with cAdvisor
 
-![cAdvisor Monitoring](screenshots/03-cadvisor-container-monitoring.png)
+![Container Monitoring](screenshots/Container_monitoring.png)
 
-### 4. GitHub Webhook
+### 4. GitHub Webhook Integration
 
-![GitHub Webhook](screenshots/04-github-webhook.png)
+![GitHub Webhook](screenshots/GithubWebhook.png)
 
-### 5. Monitoring Infrastructure
+### 5. EC2 Instance Monitoring
 
-![Monitoring Infrastructure](screenshots/05-monitoring-infrastructure.png)
+![Instance Monitoring](screenshots/InstanceMonitoring.png)
 
 ### 6. Jenkins CI/CD Pipeline
 
-![Jenkins Pipeline](screenshots/06-jenkins-pipeline.png)
+![Jenkins CI CD](screenshots/JenkinsCICd.png)
 
-### 7. Live Japanese Learning Hub Application
+### 7. Live Japanese Learning Hub Authentication
 
-![Live Application](screenshots/07-live-application.png)
+![Live Application Authentication](screenshots/LiveApplicationAuth.png)
 
-### 8. Application Working
+### 8. Live Application Working
 
-![Application Working](screenshots/08-application-working.png)
+![Live Application Working](screenshots/LiveApplicationWork.png)
 
-### 9. Grafana Monitoring Query
+### 9. Grafana Monitoring Dashboard
 
-![Grafana Query](screenshots/09-grafana-monitoring-query.png)
+![Grafana Monitoring](screenshots/Monitoring.png)
 
-### 10. Grafana Email Notification Test
+### 10. Grafana Notification and Alerting
 
-![Grafana Email Notification](screenshots/10-grafana-email-notification.png)
+![Grafana Notification and Alerting](screenshots/NotificationAndAlerting.png)
 
 ### 11. Prometheus Targets
 
-![Prometheus Targets](screenshots/11-prometheus-targets.png)
+![Prometheus Targets](screenshots/Prometheus_Target.png)
 
-### 12. AWS Security Group
+### 12. AWS Security Group Configuration
 
-![AWS Security Group](screenshots/12-aws-security-group.png)
+![AWS Security Group](screenshots/Security%20Group.png)
 
 ---
 
@@ -499,31 +494,23 @@ The following sections contain the 12 original project screenshots.
 ```text
 Japanese_Learning_Hub/
 │
-├── architecture/
-│   └── system-architecture.png
+├── architecture-diagram/
+│   ├── .gitkeep
+│   └── Japanese Learning Hub Architecture Diagram.png
 │
 ├── screenshots/
-│   ├── 01-ec2-instance.png
-│   ├── 02-docker-containers.png
-│   ├── 03-cadvisor-container-monitoring.png
-│   ├── 04-github-webhook.png
-│   ├── 05-monitoring-infrastructure.png
-│   ├── 06-jenkins-pipeline.png
-│   ├── 07-live-application.png
-│   ├── 08-application-working.png
-│   ├── 09-grafana-monitoring-query.png
-│   ├── 10-grafana-email-notification.png
-│   ├── 11-prometheus-targets.png
-│   └── 12-aws-security-group.png
-│
-├── backend/
-│   └── Dockerfile
-│
-├── frontend/
-│
-├── nginx/
-│   ├── Dockerfile
-│   └── configuration files
+│   ├── Container_monitoring.png
+│   ├── Dockercontainer.png
+│   ├── EC2 instance.png
+│   ├── GithubWebhook.png
+│   ├── InstanceMonitoring.png
+│   ├── JenkinsCICd.png
+│   ├── LiveApplicationAuth.png
+│   ├── LiveApplicationWork.png
+│   ├── Monitoring.png
+│   ├── NotificationAndAlerting.png
+│   ├── Prometheus_Target.png
+│   └── Security Group.png
 │
 ├── monitoring/
 │   ├── prometheus/
@@ -531,12 +518,14 @@ Japanese_Learning_Hub/
 │   └── grafana/
 │       └── grafana.ini.example
 │
+├── backend/
+├── frontend/
+├── nginx/
+│
 ├── docker-compose.yml
 ├── Jenkinsfile
 └── README.md
 ```
-
-The structure above documents the intended organization. Keep only files and directories that actually exist in the repository.
 
 ---
 
@@ -545,8 +534,8 @@ The structure above documents the intended organization. Keep only files and dir
 - Restrict SSH access to trusted IP addresses.
 - Restrict Jenkins and Grafana access to trusted administrators.
 - Do not expose MongoDB publicly.
-- Do not expose Prometheus or Node Exporter publicly.
-- Keep application secrets in protected environment files.
+- Keep Prometheus, Node Exporter, and cAdvisor private.
+- Store application secrets in protected environment files.
 - Never commit `.env`, SMTP passwords, or Jenkins credentials.
 - Use HTTPS for production application access.
 - Treat Jenkins Docker access as highly privileged.
@@ -555,13 +544,13 @@ The structure above documents the intended organization. Keep only files and dir
 
 ## 🚀 Future Improvements
 
-- Configure HTTPS using a domain and SSL certificate.
-- Add automated backups for MongoDB.
+- Configure HTTPS with a domain and SSL certificate.
+- Add automated MongoDB backups.
 - Implement centralized log management.
-- Add more Grafana dashboards and alert rules.
+- Expand Grafana dashboards and alert rules.
 - Verify and expand Prometheus exporter integration.
 - Improve deployment security and access control.
-- Introduce infrastructure automation and additional CI/CD quality checks.
+- Introduce additional CI/CD quality checks.
 
 ---
 
