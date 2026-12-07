@@ -489,7 +489,7 @@ The following images are the original screenshots from the project implementatio
 
 ### 13. Email Notification
 
-![AWS Security Group](screenshot/Email%Notification.png)
+![Email Notification](screenshot/Email_Notification.png)
 
 ---
 
