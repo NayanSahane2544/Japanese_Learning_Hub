@@ -487,6 +487,10 @@ The following images are the original screenshots from the project implementatio
 
 ![AWS Security Group](screenshot/Security%20Group.png)
 
+### 13. Email Notification
+
+![AWS Security Group](screenshot/Email%Notification.png)
+
 ---
 
 ## 📁 Repository Structure
